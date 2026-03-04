@@ -553,10 +553,20 @@ class GameUI {
     this.updateGuessesDisplay();
 
     if (result.guess.isValidWord && result.guess.usesParticles) {
-      this.showFeedback(`+${result.guess.score} points!`, 'success');
-      if (result.isNewBest) {
-        this.updateBestWord();
-        this.celebrateBestWord();
+      // Check if word meets length requirement in roguelike mode
+      if (game.roguelikeMode && !result.guess.meetsLengthRequirement) {
+        const minLength = roguelikeState.getMinWordLength();
+        this.showFeedback(`Too short! Need ${minLength}+ letters`, 'warning');
+        // Still update best word display (but don't celebrate)
+        if (result.isNewBest) {
+          this.updateBestWord();
+        }
+      } else {
+        this.showFeedback(`+${result.guess.score} points!`, 'success');
+        if (result.isNewBest) {
+          this.updateBestWord();
+          this.celebrateBestWord();
+        }
       }
       // Update used words display in roguelike mode
       if (game.roguelikeMode) {
@@ -632,8 +642,14 @@ class GameUI {
     let statusIcon = '✗';
 
     if (guess.isValidWord && guess.usesParticles) {
-      statusClass = 'valid';
-      statusIcon = '✓';
+      // In roguelike mode, mark as warning if word is too short
+      if (game.roguelikeMode && !guess.meetsLengthRequirement) {
+        statusClass = 'warning';
+        statusIcon = '⚠';
+      } else {
+        statusClass = 'valid';
+        statusIcon = '✓';
+      }
     } else if (guess.isValidWord) {
       statusClass = 'warning';
       statusIcon = '~';

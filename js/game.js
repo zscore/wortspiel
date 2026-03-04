@@ -95,11 +95,16 @@ class GameEngine {
     // Check particle usage
     const particleCheck = this.validateParticleUsage(normalizedWord);
 
+    // Check if word meets minimum length requirement (roguelike mode)
+    const minLength = this.currentRound.minWordLength || 0;
+    const meetsLengthRequirement = normalizedWord.length >= minLength;
+
     const guess = {
       word: normalizedWord,
       isValidWord,
       usesParticles: particleCheck.valid,
       particlesUsed: particleCheck.particlesUsed,
+      meetsLengthRequirement,
       score: 0,
       timestamp: Date.now()
     };
@@ -256,6 +261,27 @@ class GameEngine {
     return { valid: dp[n], particlesUsed: [] };
   }
 
+  // Get all words that have been used (this round + roguelike previous rounds)
+  getUsedWords() {
+    const usedWords = new Set();
+
+    // Add words guessed this round
+    if (this.currentRound) {
+      for (const word of this.currentRound.guesses) {
+        usedWords.add(word.toLowerCase());
+      }
+    }
+
+    // In roguelike mode, add words from previous rounds
+    if (this.roguelikeMode && roguelikeState.usedWords) {
+      for (const word of roguelikeState.usedWords) {
+        usedWords.add(word.toLowerCase());
+      }
+    }
+
+    return usedWords;
+  }
+
   // Find the longest possible word using the current particles
   findLongestPossibleWord() {
     if (!this.currentRound || !dictionary.loaded) return null;
@@ -265,12 +291,21 @@ class GameEngine {
     // Build a set of particle strings for quick lookup
     const particleStrings = particles.map(p => p.particle);
 
+    // Include helper endings in roguelike mode
+    if (this.roguelikeMode && roguelikeState.helperEndings.length > 0) {
+      particleStrings.push(...roguelikeState.helperEndings);
+    }
+
+    // Get words already used
+    const usedWords = this.getUsedWords();
+
     // Get words sorted by length descending (longest first)
     // This lets us return early once we find a match
     const sortedWords = dictionary.getSortedByLength();
 
     for (const word of sortedWords) {
       if (word.length < 4) continue; // Skip very short words
+      if (usedWords.has(word)) continue; // Skip already used words
 
       if (this.canBeComposedOfParticlesOptimized(word, particleStrings)) {
         return word;
@@ -286,7 +321,16 @@ class GameEngine {
 
     const particles = this.getAvailableParticles();
     const particleStrings = particles.map(p => p.particle);
+
+    // Include helper endings in roguelike mode
+    if (this.roguelikeMode && roguelikeState.helperEndings.length > 0) {
+      particleStrings.push(...roguelikeState.helperEndings);
+    }
+
     const minLength = this.currentRound.minWordLength || 4;
+
+    // Get words already used
+    const usedWords = this.getUsedWords();
 
     // Get words sorted by length ascending (shortest first)
     const sortedWords = dictionary.getSortedByLength().slice().reverse();
@@ -294,6 +338,7 @@ class GameEngine {
     for (const word of sortedWords) {
       if (word.length < minLength) continue; // Skip words below minimum
       if (word.length < 4) continue; // Skip very short words
+      if (usedWords.has(word)) continue; // Skip already used words
 
       if (this.canBeComposedOfParticlesOptimized(word, particleStrings)) {
         return word;
