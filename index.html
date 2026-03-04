@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wortspiel - German Word Game</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="game-container">
+    <!-- Header -->
+    <header class="game-header">
+      <h1>Wortspiel</h1>
+      <p class="tagline">Build the longest German word!</p>
+    </header>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="screen">
+      <div class="loader"></div>
+      <p id="loading-status">Loading dictionary...</p>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+      <!-- Score Display -->
+      <div class="score-panel">
+        <div class="best-word-display">
+          <span class="label">Best Word:</span>
+          <span id="best-word" class="best-word">-</span>
+          <span class="score-value"><span id="best-score">0</span> pts</span>
+        </div>
+        <div class="guesses-display">
+          <span id="guesses-left">5</span> guesses left
+        </div>
+      </div>
+
+      <!-- Particle Display -->
+      <div class="particle-board">
+        <div class="particle-section">
+          <h3>Prefixes</h3>
+          <div id="prefix-tiles" class="tile-container"></div>
+        </div>
+        <div class="particle-section">
+          <h3>Roots</h3>
+          <div id="root-tiles" class="tile-container"></div>
+        </div>
+        <div class="particle-section">
+          <h3>Suffixes</h3>
+          <div id="suffix-tiles" class="tile-container"></div>
+        </div>
+      </div>
+
+      <!-- Word Preview -->
+      <div class="word-preview-container">
+        <div id="word-preview" class="word-preview">
+          <span class="preview-placeholder">Your word will appear here</span>
+        </div>
+      </div>
+
+      <!-- Word Building Area -->
+      <div class="word-builder">
+        <div class="input-wrapper">
+          <input type="text" id="word-input"
+                 placeholder="Type or click particles..."
+                 autocomplete="off"
+                 autocapitalize="off"
+                 spellcheck="false">
+          <div id="autocomplete-list" class="autocomplete-list hidden"></div>
+        </div>
+        <button id="submit-btn" class="btn-primary">Submit</button>
+      </div>
+
+      <!-- Feedback -->
+      <div id="feedback" class="feedback hidden"></div>
+
+      <!-- Guess History -->
+      <div class="guess-history">
+        <h3>Your Guesses</h3>
+        <ul id="guess-list"></ul>
+      </div>
+
+      <!-- Round Controls -->
+      <div class="round-controls">
+        <button id="new-round-btn" class="btn-secondary">New Round</button>
+      </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Round Complete!</h2>
+        <div class="final-stats">
+          <div class="stat-row">
+            <span class="stat-label">Best Word:</span>
+            <span id="final-word" class="stat-value"></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Score:</span>
+            <span id="final-score" class="stat-value"></span> pts
+          </div>
+          <div id="particles-used" class="particles-used"></div>
+        </div>
+        <button id="play-again-btn" class="btn-primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/dictionary.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
