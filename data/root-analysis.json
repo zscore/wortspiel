@@ -1,11 +1,11 @@
 {
-  "analyzedAt": "2026-03-04T17:55:41.357Z",
+  "analyzedAt": "2026-03-04T18:11:16.596Z",
   "dictionarySize": 1908815,
   "totalRoots": 283,
   "thresholds": {
     "p75": 5759,
-    "p50": 2754,
-    "p25": 1172
+    "p50": 2851,
+    "p25": 1206
   },
   "results": [
     {
@@ -102,7 +102,7 @@
       "root": "üb",
       "meaning": "practice",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 22891,
       "sampleWords": [
         "abbildungsübersicht",
@@ -132,7 +132,7 @@
       "root": "eng",
       "meaning": "narrow/tight",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 21125,
       "sampleWords": [
         "abbaumenge",
@@ -177,7 +177,7 @@
       "root": "halt",
       "meaning": "hold",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 18691,
       "sampleWords": [
         "abbauverhalten",
@@ -222,7 +222,7 @@
       "root": "reis",
       "meaning": "tear",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 16364,
       "sampleWords": [
         "abbildungskreis",
@@ -237,7 +237,7 @@
       "root": "reis",
       "meaning": "travel",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 16364,
       "sampleWords": [
         "abbildungskreis",
@@ -252,7 +252,7 @@
       "root": "reich",
       "meaning": "rich/realm",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 16208,
       "sampleWords": [
         "abbaubereich",
@@ -267,7 +267,7 @@
       "root": "acht",
       "meaning": "pay attention",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 15534,
       "sampleWords": [
         "abbracht",
@@ -297,7 +297,7 @@
       "root": "stand",
       "meaning": "state",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 14310,
       "sampleWords": [
         "aalbestand",
@@ -402,7 +402,7 @@
       "root": "dien",
       "meaning": "serve",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 13346,
       "sampleWords": [
         "abbildungsmedien",
@@ -552,7 +552,7 @@
       "root": "berg",
       "meaning": "mountain",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 10778,
       "sampleWords": [
         "abendbergwerk",
@@ -567,7 +567,7 @@
       "root": "rund",
       "meaning": "round",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 10744,
       "sampleWords": [
         "abbruchgrundstück",
@@ -612,7 +612,7 @@
       "root": "lunge",
       "meaning": "lung",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 9959,
       "sampleWords": [
         "abbestellungen",
@@ -732,7 +732,7 @@
       "root": "stein",
       "meaning": "stone",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 8257,
       "sampleWords": [
         "abbruchstein",
@@ -807,7 +807,7 @@
       "root": "mess",
       "meaning": "measure",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 7812,
       "sampleWords": [
         "abbaufortschrittsmessung",
@@ -822,7 +822,7 @@
       "root": "licht",
       "meaning": "light",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 7698,
       "sampleWords": [
         "abbiegelicht",
@@ -837,7 +837,7 @@
       "root": "mal",
       "meaning": "paint/draw",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 7563,
       "sampleWords": [
         "abermalige",
@@ -882,7 +882,7 @@
       "root": "feld",
       "meaning": "field",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 7419,
       "sampleWords": [
         "abbaufeld",
@@ -1032,7 +1032,7 @@
       "root": "lehr",
       "meaning": "teach",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5817,
       "sampleWords": [
         "abendmahlslehre",
@@ -1047,7 +1047,7 @@
       "root": "roll",
       "meaning": "roll",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5806,
       "sampleWords": [
         "abfahrtskontrolle",
@@ -1092,7 +1092,7 @@
       "root": "schrei",
       "meaning": "scream",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5743,
       "sampleWords": [
         "abendmahlsschrein",
@@ -1152,7 +1152,7 @@
       "root": "prob",
       "meaning": "try/test",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5578,
       "sampleWords": [
         "abdeckprobe",
@@ -1167,7 +1167,7 @@
       "root": "stern",
       "meaning": "star",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5527,
       "sampleWords": [
         "abbildungsregistern",
@@ -1197,7 +1197,7 @@
       "root": "schluss",
       "meaning": "close/end",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5482,
       "sampleWords": [
         "abfangschnellschlussventil",
@@ -1227,7 +1227,7 @@
       "root": "wach",
       "meaning": "awake",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5387,
       "sampleWords": [
         "abdruckwachs",
@@ -1242,7 +1242,7 @@
       "root": "wach",
       "meaning": "wake",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5387,
       "sampleWords": [
         "abdruckwachs",
@@ -1257,7 +1257,7 @@
       "root": "plan",
       "meaning": "plan",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5276,
       "sampleWords": [
         "abbauplan",
@@ -1287,7 +1287,7 @@
       "root": "ruf",
       "meaning": "call",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 5177,
       "sampleWords": [
         "abberufe",
@@ -1347,7 +1347,7 @@
       "root": "folg",
       "meaning": "follow",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 4884,
       "sampleWords": [
         "abarbeitungsfolge",
@@ -1362,7 +1362,7 @@
       "root": "handel",
       "meaning": "act/trade",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 4824,
       "sampleWords": [
         "abgashandel",
@@ -1407,7 +1407,7 @@
       "root": "bind",
       "meaning": "bind/tie",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 4761,
       "sampleWords": [
         "abbinde",
@@ -1452,7 +1452,7 @@
       "root": "sicht",
       "meaning": "sight",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 4505,
       "sampleWords": [
         "abbiegeabsicht",
@@ -1467,7 +1467,7 @@
       "root": "schrift",
       "meaning": "writing",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 4488,
       "sampleWords": [
         "abbildungsvorschrift",
@@ -1497,7 +1497,7 @@
       "root": "rechn",
       "meaning": "calculate",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 4385,
       "sampleWords": [
         "abakusrechnen",
@@ -1505,6 +1505,21 @@
         "abflussberechnung",
         "abflussberechnungen",
         "abgasverlustberechnung"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "groß",
+      "meaning": "big/great",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 4301,
+      "sampleWords": [
+        "abholgroßhandelsmarkt",
+        "abholgroßhandelsmärkte",
+        "abholgroßhandelsmärkten",
+        "abholgroßhandelsmarktes",
+        "abholgroßhandelsmarkts"
       ],
       "suggestedCommonality": "common"
     },
@@ -1647,7 +1662,7 @@
       "root": "wissen",
       "meaning": "knowledge",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3887,
       "sampleWords": [
         "abgrenzungswissen",
@@ -1677,7 +1692,7 @@
       "root": "fang",
       "meaning": "catch",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3859,
       "sampleWords": [
         "aalfang",
@@ -1692,7 +1707,7 @@
       "root": "nutz",
       "meaning": "use",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3803,
       "sampleWords": [
         "abgasnutzung",
@@ -1722,7 +1737,7 @@
       "root": "fass",
       "meaning": "grasp/touch",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3742,
       "sampleWords": [
         "abendmahlsauffassung",
@@ -1737,7 +1752,7 @@
       "root": "fass",
       "meaning": "grasp",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3742,
       "sampleWords": [
         "abendmahlsauffassung",
@@ -1752,7 +1767,7 @@
       "root": "wein",
       "meaning": "cry/wine",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3656,
       "sampleWords": [
         "abendmahlswein",
@@ -1782,7 +1797,7 @@
       "root": "prüf",
       "meaning": "test/check",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3621,
       "sampleWords": [
         "abgangsprüfung",
@@ -1797,7 +1812,7 @@
       "root": "wald",
       "meaning": "forest",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3541,
       "sampleWords": [
         "ackerwaldmeister",
@@ -1827,7 +1842,7 @@
       "root": "denk",
       "meaning": "think",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3479,
       "sampleWords": [
         "abbasidenkalif",
@@ -1872,7 +1887,7 @@
       "root": "krank",
       "meaning": "sick",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3450,
       "sampleWords": [
         "abhängigkeitserkrankung",
@@ -1887,7 +1902,7 @@
       "root": "dreh",
       "meaning": "turn/twist",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3406,
       "sampleWords": [
         "abdrehe",
@@ -1902,7 +1917,7 @@
       "root": "zunge",
       "meaning": "tongue",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3310,
       "sampleWords": [
         "abdampfheizungen",
@@ -1917,7 +1932,7 @@
       "root": "tanz",
       "meaning": "dance",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3292,
       "sampleWords": [
         "abgetanzt",
@@ -1932,7 +1947,7 @@
       "root": "fluss",
       "meaning": "river",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3275,
       "sampleWords": [
         "abfluss",
@@ -1959,10 +1974,25 @@
       "suggestedCommonality": "common"
     },
     {
+      "root": "fuß",
+      "meaning": "foot",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 3211,
+      "sampleWords": [
+        "abdominalfuß",
+        "abdominalfußes",
+        "absprungfuß",
+        "absprungfußes",
+        "abwärtsfußschlag"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
       "root": "wend",
       "meaning": "turn",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3199,
       "sampleWords": [
         "abbildungsnotwendigkeit",
@@ -1977,7 +2007,7 @@
       "root": "pass",
       "meaning": "fit/watch",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 3162,
       "sampleWords": [
         "abgepasst",
@@ -2007,7 +2037,7 @@
       "root": "volk",
       "meaning": "people/folk",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 2950,
       "sampleWords": [
         "aboriginevolk",
@@ -2037,7 +2067,7 @@
       "root": "lieg",
       "meaning": "lie",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 2922,
       "sampleWords": [
         "aasfliege",
@@ -2052,7 +2082,7 @@
       "root": "wirk",
       "meaning": "work/effect",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 2865,
       "sampleWords": [
         "abdichtwirkung",
@@ -2067,7 +2097,7 @@
       "root": "heb",
       "meaning": "lift",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "high",
       "matchCount": 2855,
       "sampleWords": [
         "abblendhebel",
@@ -2112,7 +2142,7 @@
       "root": "blut",
       "meaning": "blood",
       "category": "body",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2790,
       "sampleWords": [
         "abbruchblutung",
@@ -2121,7 +2151,7 @@
         "ablutsche",
         "ablutschen"
       ],
-      "suggestedCommonality": "common"
+      "suggestedCommonality": "uncommon"
     },
     {
       "root": "schwer",
@@ -2136,7 +2166,7 @@
         "abbauschwerpunktes",
         "abdominalbeschwerden"
       ],
-      "suggestedCommonality": "common"
+      "suggestedCommonality": "uncommon"
     },
     {
       "root": "lach",
@@ -2151,7 +2181,7 @@
         "abflachende",
         "abflachendem"
       ],
-      "suggestedCommonality": "common"
+      "suggestedCommonality": "uncommon"
     },
     {
       "root": "wachs",
@@ -2187,7 +2217,7 @@
       "root": "niere",
       "meaning": "kidney",
       "category": "body",
-      "currentCommonality": "low",
+      "currentCommonality": "medium",
       "matchCount": 2653,
       "sampleWords": [
         "abonniere",
@@ -2202,7 +2232,7 @@
       "root": "zeig",
       "meaning": "show",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2608,
       "sampleWords": [
         "abbrandanzeige",
@@ -2232,7 +2262,7 @@
       "root": "brauch",
       "meaning": "need/use",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2579,
       "sampleWords": [
         "abführmittelgebrauch",
@@ -2334,6 +2364,21 @@
       "suggestedCommonality": "uncommon"
     },
     {
+      "root": "bereit",
+      "meaning": "prepare",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2344,
+      "sampleWords": [
+        "abfahrbereit",
+        "abfahrbereite",
+        "abfahrbereitem",
+        "abfahrbereiten",
+        "abfahrbereiter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
       "root": "winn",
       "meaning": "win/gain",
       "category": "verb",
@@ -2367,7 +2412,7 @@
       "root": "freund",
       "meaning": "friend",
       "category": "noun",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2251,
       "sampleWords": [
         "aalfreund",
@@ -2397,7 +2442,7 @@
       "root": "gut",
       "meaning": "good",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2229,
       "sampleWords": [
         "abfallgut",
@@ -2442,7 +2487,7 @@
       "root": "find",
       "meaning": "find",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2194,
       "sampleWords": [
         "abendempfindung",
@@ -2457,7 +2502,7 @@
       "root": "steh",
       "meaning": "stand",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2138,
       "sampleWords": [
         "abseitsstehe",
@@ -2472,7 +2517,7 @@
       "root": "bein",
       "meaning": "leg",
       "category": "body",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2126,
       "sampleWords": [
         "abdominalbein",
@@ -2502,7 +2547,7 @@
       "root": "schnell",
       "meaning": "fast/quick",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2046,
       "sampleWords": [
         "abfangschnellschlussventil",
@@ -2517,7 +2562,7 @@
       "root": "wart",
       "meaning": "wait",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 2018,
       "sampleWords": [
         "abgewartet",
@@ -2577,7 +2622,7 @@
       "root": "haar",
       "meaning": "hair",
       "category": "body",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1890,
       "sampleWords": [
         "absorptionshaare",
@@ -2607,7 +2652,7 @@
       "root": "sonne",
       "meaning": "sun",
       "category": "noun",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1875,
       "sampleWords": [
         "abendsonne",
@@ -2634,6 +2679,21 @@
       "suggestedCommonality": "uncommon"
     },
     {
+      "root": "stoß",
+      "meaning": "push/bump",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1718,
+      "sampleWords": [
+        "abbaustoß",
+        "abbaustoßes",
+        "abgasausstoß",
+        "abgasausstoßes",
+        "abgestoßen"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
       "root": "gott",
       "meaning": "god",
       "category": "noun",
@@ -2652,7 +2712,7 @@
       "root": "fühl",
       "meaning": "feel",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1697,
       "sampleWords": [
         "abenteuergefühl",
@@ -2757,7 +2817,7 @@
       "root": "jung",
       "meaning": "young",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1547,
       "sampleWords": [
         "adjungiert",
@@ -2772,7 +2832,7 @@
       "root": "schaff",
       "meaning": "create/manage",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1536,
       "sampleWords": [
         "abgeschafft",
@@ -2802,7 +2862,7 @@
       "root": "bring",
       "meaning": "bring",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1404,
       "sampleWords": [
         "abbringe",
@@ -2862,7 +2922,7 @@
       "root": "dank",
       "meaning": "thanks",
       "category": "noun",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1382,
       "sampleWords": [
         "abdanke",
@@ -3042,7 +3102,7 @@
       "root": "öffn",
       "meaning": "open",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1289,
       "sampleWords": [
         "abflussöffnung",
@@ -3102,7 +3162,7 @@
       "root": "himmel",
       "meaning": "sky/heaven",
       "category": "noun",
-      "currentCommonality": "high",
+      "currentCommonality": "medium",
       "matchCount": 1231,
       "sampleWords": [
         "abendhimmel",
@@ -3147,7 +3207,7 @@
       "root": "glück",
       "meaning": "luck",
       "category": "noun",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 1190,
       "sampleWords": [
         "aktienglückstreffer",
@@ -3156,13 +3216,13 @@
         "allerglücklichste",
         "allerglücklichstem"
       ],
-      "suggestedCommonality": "uncommon"
+      "suggestedCommonality": "rare"
     },
     {
       "root": "schlecht",
       "meaning": "bad",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 1179,
       "sampleWords": [
         "achämenidengeschlecht",
@@ -3171,13 +3231,13 @@
         "adelsgeschlecht",
         "adelsgeschlechter"
       ],
-      "suggestedCommonality": "uncommon"
+      "suggestedCommonality": "rare"
     },
     {
       "root": "streit",
       "meaning": "argue/fight",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1179,
       "sampleWords": [
         "abendmahlsstreit",
@@ -3186,13 +3246,13 @@
         "abgrenzungsstreitigkeiten",
         "abgrenzungsstreits"
       ],
-      "suggestedCommonality": "uncommon"
+      "suggestedCommonality": "rare"
     },
     {
       "root": "trocken",
       "meaning": "dry",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1172,
       "sampleWords": [
         "abtrockentuch",
@@ -3201,13 +3261,13 @@
         "abtrockentuchs",
         "biotrockenmasse"
       ],
-      "suggestedCommonality": "uncommon"
+      "suggestedCommonality": "rare"
     },
     {
       "root": "schlaf",
       "meaning": "sleep",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1156,
       "sampleWords": [
         "abgeschlafft",
@@ -3222,7 +3282,7 @@
       "root": "schlaf",
       "meaning": "sleep",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 1156,
       "sampleWords": [
         "abgeschlafft",
@@ -3237,7 +3297,7 @@
       "root": "hals",
       "meaning": "neck/throat",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1147,
       "sampleWords": [
         "ahornhals",
@@ -3252,7 +3312,7 @@
       "root": "werf",
       "meaning": "throw",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1137,
       "sampleWords": [
         "abblendscheinwerfer",
@@ -3267,7 +3327,7 @@
       "root": "kämpf",
       "meaning": "fight",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1128,
       "sampleWords": [
         "abgekämpft",
@@ -3282,7 +3342,7 @@
       "root": "leicht",
       "meaning": "light/easy",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 1124,
       "sampleWords": [
         "abgleicht",
@@ -3297,7 +3357,7 @@
       "root": "mund",
       "meaning": "mouth",
       "category": "body",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 1108,
       "sampleWords": [
         "alltagsmundart",
@@ -3312,7 +3372,7 @@
       "root": "finger",
       "meaning": "finger",
       "category": "body",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 1106,
       "sampleWords": [
         "abfingere",
@@ -3327,7 +3387,7 @@
       "root": "brust",
       "meaning": "chest/breast",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1099,
       "sampleWords": [
         "armbrust",
@@ -3342,7 +3402,7 @@
       "root": "glaub",
       "meaning": "believe",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 1060,
       "sampleWords": [
         "aberglaube",
@@ -3357,7 +3417,7 @@
       "root": "atm",
       "meaning": "breathe",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1041,
       "sampleWords": [
         "abdominalatmung",
@@ -3372,7 +3432,7 @@
       "root": "bauch",
       "meaning": "belly",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1027,
       "sampleWords": [
         "aufbauchor",
@@ -3387,7 +3447,7 @@
       "root": "wunder",
       "meaning": "wonder",
       "category": "noun",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1016,
       "sampleWords": [
         "adlerwunder",
@@ -3402,7 +3462,7 @@
       "root": "sauer",
       "meaning": "sour",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 1008,
       "sampleWords": [
         "ackersauerklee",
@@ -3417,7 +3477,7 @@
       "root": "knochen",
       "meaning": "bone",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 995,
       "sampleWords": [
         "alveolarknochen",
@@ -3432,7 +3492,7 @@
       "root": "spring",
       "meaning": "jump",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 976,
       "sampleWords": [
         "abschlussspringen",
@@ -3447,7 +3507,7 @@
       "root": "hell",
       "meaning": "bright/light",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 970,
       "sampleWords": [
         "absoluthelligkeit",
@@ -3462,7 +3522,7 @@
       "root": "antwort",
       "meaning": "answer",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 957,
       "sampleWords": [
         "alleinverantwortlich",
@@ -3477,7 +3537,7 @@
       "root": "trink",
       "meaning": "drink",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 925,
       "sampleWords": [
         "alkoholtrinken",
@@ -3492,7 +3552,7 @@
       "root": "leer",
       "meaning": "empty",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 916,
       "sampleWords": [
         "adressenleerstelle",
@@ -3507,7 +3567,7 @@
       "root": "schön",
       "meaning": "beautiful",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 906,
       "sampleWords": [
         "allerschönste",
@@ -3522,7 +3582,7 @@
       "root": "nase",
       "meaning": "nose",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 894,
       "sampleWords": [
         "adenylatkinase",
@@ -3537,7 +3597,7 @@
       "root": "kalt",
       "meaning": "cold",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 877,
       "sampleWords": [
         "apfelsinenkaltschale",
@@ -3552,7 +3612,7 @@
       "root": "erklär",
       "meaning": "explain",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 868,
       "sampleWords": [
         "abdankungserklärung",
@@ -3560,6 +3620,21 @@
         "abendmahlsgemeinschaftserklärung",
         "abendmahlsgemeinschaftserklärungen",
         "abfindungserklärung"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "schließ",
+      "meaning": "close/lock",
+      "category": "verb",
+      "currentCommonality": "low",
+      "matchCount": 859,
+      "sampleWords": [
+        "abschließbar",
+        "abschließbare",
+        "abschließbarem",
+        "abschließbaren",
+        "abschließbarer"
       ],
       "suggestedCommonality": "rare"
     },
@@ -3582,7 +3657,7 @@
       "root": "ordne",
       "meaning": "order/arrange",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 769,
       "sampleWords": [
         "abgeordnet",
@@ -3597,7 +3672,7 @@
       "root": "warm",
       "meaning": "warm",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 763,
       "sampleWords": [
         "albatrosschwarm",
@@ -3612,7 +3687,7 @@
       "root": "träum",
       "meaning": "dream",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 728,
       "sampleWords": [
         "abbauzeiträume",
@@ -3627,7 +3702,7 @@
       "root": "nagel",
       "meaning": "nail",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 724,
       "sampleWords": [
         "achsennagel",
@@ -3642,7 +3717,7 @@
       "root": "still",
       "meaning": "quiet/still",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 720,
       "sampleWords": [
         "abdestilliere",
@@ -3657,7 +3732,7 @@
       "root": "stark",
       "meaning": "strong",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 670,
       "sampleWords": [
         "abwehrstark",
@@ -3665,6 +3740,21 @@
         "abwehrstarkem",
         "abwehrstarken",
         "abwehrstarker"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "heiß",
+      "meaning": "hot",
+      "category": "adjective",
+      "currentCommonality": "low",
+      "matchCount": 616,
+      "sampleWords": [
+        "anscheiße",
+        "anscheißen",
+        "anscheißend",
+        "anscheißende",
+        "anscheißendem"
       ],
       "suggestedCommonality": "rare"
     },
@@ -3699,10 +3789,25 @@
       "suggestedCommonality": "rare"
     },
     {
+      "root": "süß",
+      "meaning": "sweet",
+      "category": "adjective",
+      "currentCommonality": "low",
+      "matchCount": 568,
+      "sampleWords": [
+        "binnensüßwasser",
+        "binnensüßwassern",
+        "bittersüß",
+        "bittersüße",
+        "bittersüßem"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
       "root": "magen",
       "meaning": "stomach",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 543,
       "sampleWords": [
         "atomagentur",
@@ -3717,7 +3822,7 @@
       "root": "dunkel",
       "meaning": "dark",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 531,
       "sampleWords": [
         "abdunkelbar",
@@ -3732,7 +3837,7 @@
       "root": "knie",
       "meaning": "knee",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 508,
       "sampleWords": [
         "atemknie",
@@ -3762,7 +3867,7 @@
       "root": "wünsch",
       "meaning": "wish",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 475,
       "sampleWords": [
         "abfragewünsche",
@@ -3777,7 +3882,7 @@
       "root": "bleib",
       "meaning": "stay",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 473,
       "sampleWords": [
         "abbleibe",
@@ -3792,7 +3897,7 @@
       "root": "schulter",
       "meaning": "shoulder",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 466,
       "sampleWords": [
         "abgeschulter",
@@ -3807,7 +3912,7 @@
       "root": "lippe",
       "meaning": "lip",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 463,
       "sampleWords": [
         "adlerklippe",
@@ -3822,7 +3927,7 @@
       "root": "gehirn",
       "meaning": "brain",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 425,
       "sampleWords": [
         "affengehirn",
@@ -3837,7 +3942,7 @@
       "root": "beginn",
       "meaning": "begin",
       "category": "verb",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 378,
       "sampleWords": [
         "absatzbeginn",
@@ -3852,7 +3957,7 @@
       "root": "hoff",
       "meaning": "hope",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 369,
       "sampleWords": [
         "adamshoffnung",
@@ -3867,7 +3972,7 @@
       "root": "nass",
       "meaning": "wet",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 355,
       "sampleWords": [
         "ananassaft",
@@ -3912,7 +4017,7 @@
       "root": "scharf",
       "meaning": "sharp/spicy",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 286,
       "sampleWords": [
         "extrascharf",
@@ -3927,7 +4032,7 @@
       "root": "falsch",
       "meaning": "wrong/false",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 258,
       "sampleWords": [
         "falsch",
@@ -3942,7 +4047,7 @@
       "root": "daumen",
       "meaning": "thumb",
       "category": "body",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 255,
       "sampleWords": [
         "chefdaumen",
@@ -3957,7 +4062,7 @@
       "root": "froh",
       "meaning": "happy/glad",
       "category": "adjective",
-      "currentCommonality": "high",
+      "currentCommonality": "low",
       "matchCount": 224,
       "sampleWords": [
         "abdampfrohr",
@@ -3972,7 +4077,7 @@
       "root": "spür",
       "meaning": "sense/feel",
       "category": "verb",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 220,
       "sampleWords": [
         "aufgespürt",
@@ -4032,7 +4137,7 @@
       "root": "müde",
       "meaning": "tired",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 127,
       "sampleWords": [
         "altersmüde",
@@ -4092,7 +4197,7 @@
       "root": "böse",
       "meaning": "angry/evil",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 56,
       "sampleWords": [
         "bitterböse",
@@ -4137,7 +4242,7 @@
       "root": "traurig",
       "meaning": "sad",
       "category": "adjective",
-      "currentCommonality": "medium",
+      "currentCommonality": "low",
       "matchCount": 30,
       "sampleWords": [
         "tieftraurig",
@@ -4146,84 +4251,6 @@
         "tieftraurigen",
         "tieftrauriger"
       ],
-      "suggestedCommonality": "rare"
-    },
-    {
-      "root": "fuss",
-      "meaning": "foot",
-      "category": "body",
-      "currentCommonality": "high",
-      "matchCount": 29,
-      "sampleWords": [
-        "fussel",
-        "fusselbürste",
-        "fusselbürsten",
-        "fussele",
-        "fusselfrei"
-      ],
-      "suggestedCommonality": "rare"
-    },
-    {
-      "root": "gross",
-      "meaning": "big/great",
-      "category": "adjective",
-      "currentCommonality": "high",
-      "matchCount": 14,
-      "sampleWords": [
-        "buchgrossist",
-        "buchgrossisten",
-        "grossist",
-        "grossisten",
-        "grossistenpreis"
-      ],
-      "suggestedCommonality": "rare"
-    },
-    {
-      "root": "heiss",
-      "meaning": "hot",
-      "category": "adjective",
-      "currentCommonality": "medium",
-      "matchCount": 2,
-      "sampleWords": [
-        "hocheisspitze",
-        "hocheisspitzen"
-      ],
-      "suggestedCommonality": "rare"
-    },
-    {
-      "root": "süss",
-      "meaning": "sweet",
-      "category": "adjective",
-      "currentCommonality": "medium",
-      "matchCount": 0,
-      "sampleWords": [],
-      "suggestedCommonality": "rare"
-    },
-    {
-      "root": "stoss",
-      "meaning": "push/bump",
-      "category": "verb",
-      "currentCommonality": "medium",
-      "matchCount": 0,
-      "sampleWords": [],
-      "suggestedCommonality": "rare"
-    },
-    {
-      "root": "schliess",
-      "meaning": "close/lock",
-      "category": "verb",
-      "currentCommonality": "high",
-      "matchCount": 0,
-      "sampleWords": [],
-      "suggestedCommonality": "rare"
-    },
-    {
-      "root": "bere it",
-      "meaning": "prepare",
-      "category": "verb",
-      "currentCommonality": "medium",
-      "matchCount": 0,
-      "sampleWords": [],
       "suggestedCommonality": "rare"
     }
   ]
