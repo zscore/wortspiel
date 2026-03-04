@@ -139,6 +139,7 @@ class GameUI {
       minWordEl.classList.remove('computing');
       if (minWord) {
         minWordEl.textContent = `${minWord} (${minWord.length} letters)`;
+        this.populateParticlesForWord(minWord);
       } else {
         minWordEl.textContent = 'None found';
       }
@@ -158,10 +159,78 @@ class GameUI {
       maxWordEl.classList.remove('computing');
       if (maxWord) {
         maxWordEl.textContent = `${maxWord} (${maxWord.length} letters)`;
+        this.populateParticlesForWord(maxWord);
       } else {
         maxWordEl.textContent = 'None found';
       }
     }, 50);
+  }
+
+  // Populate the selected particles to form the given word
+  populateParticlesForWord(word) {
+    const particles = game.getAvailableParticles();
+    const particleStrings = particles.map(p => p.particle);
+
+    // Include helper endings in roguelike mode
+    const helperEndings = [];
+    if (game.roguelikeMode && roguelikeState.helperEndings.length > 0) {
+      helperEndings.push(...roguelikeState.helperEndings);
+    }
+
+    // Find which particles compose this word
+    const decomposition = this.decomposeWord(word, particles, helperEndings);
+
+    if (decomposition) {
+      this.selectedParticles = decomposition;
+      this.renderSelectedParticles();
+      this.updateCombinedWord();
+    }
+  }
+
+  // Find a valid decomposition of the word into particles
+  decomposeWord(word, particles, helperEndings = []) {
+    const used = new Set();
+    const result = [];
+
+    // Build combined list with helper endings as pseudo-particles
+    const allItems = [
+      ...particles.map((p, i) => ({ ...p, index: i, isHelper: false })),
+      ...helperEndings.map((e, i) => ({
+        particle: e,
+        type: 'ending',
+        meaning: 'Helper ending',
+        index: particles.length + i,
+        isHelper: true
+      }))
+    ];
+
+    if (this._decomposeRecursive(word, 0, allItems, used, result)) {
+      return result;
+    }
+    return null;
+  }
+
+  _decomposeRecursive(word, pos, allItems, used, result) {
+    if (pos === word.length) return true;
+
+    for (const item of allItems) {
+      if (used.has(item.index)) continue;
+
+      const pLen = item.particle.length;
+      if (pos + pLen <= word.length && word.slice(pos, pos + pLen) === item.particle) {
+        used.add(item.index);
+        result.push({ particle: item.particle, type: item.type, meaning: item.meaning });
+
+        if (this._decomposeRecursive(word, pos + pLen, allItems, used, result)) {
+          return true;
+        }
+
+        result.pop();
+        used.delete(item.index);
+      }
+    }
+
+    return false;
   }
 
   startGame() {
