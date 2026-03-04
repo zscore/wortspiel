@@ -364,6 +364,13 @@ body {
   color: var(--tile-suffix-text);
 }
 
+.particle-chip.ending {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  border-style: dashed;
+  color: #475569;
+}
+
 .particle-chip .chip-delete {
   display: inline-flex;
   align-items: center;
@@ -809,5 +816,332 @@ body {
 
   .combined-word-text {
     font-size: 1.25rem;
+  }
+}
+
+/* ===== ROGUELIKE MODE STYLES ===== */
+
+/* Mode Selection Screen */
+#mode-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+}
+
+.mode-selection {
+  text-align: center;
+}
+
+.mode-selection h2 {
+  margin: 0 0 1.5rem;
+  color: var(--color-text);
+}
+
+.btn-mode {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  text-align: left;
+}
+
+.btn-mode:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.btn-mode.roguelike {
+  border-color: #f59e0b;
+}
+
+.btn-mode.roguelike:hover {
+  border-color: #d97706;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.mode-title {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.btn-mode.roguelike .mode-title {
+  color: #b45309;
+}
+
+.mode-desc {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Roguelike Status Panel */
+.roguelike-panel {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+}
+
+.roguelike-panel.hidden {
+  display: none;
+}
+
+.roguelike-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.roguelike-stat .label {
+  opacity: 0.8;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.roguelike-stat span:not(.label) {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.roguelike-stat.requirement {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+}
+
+.roguelike-stat.requirement span:not(.label) {
+  color: #fcd34d;
+}
+
+/* Helper Endings Section */
+.particle-section.helper-endings {
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.particle-section.helper-endings.hidden {
+  display: none;
+}
+
+.helper-ending-tile {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  background: #f8fafc;
+  border: 2px dashed #94a3b8;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.helper-ending-tile:hover {
+  transform: translateY(-2px);
+  background: #f1f5f9;
+}
+
+.helper-ending-tile::before {
+  content: '-';
+  opacity: 0.5;
+}
+
+/* Reward Modal */
+.reward-modal-content {
+  max-width: 480px;
+}
+
+.reward-summary {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.reward-summary p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.reward-summary strong {
+  color: var(--color-text);
+  font-size: 1.1rem;
+}
+
+.reward-instruction {
+  color: var(--color-text-muted);
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+
+.reward-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.reward-grid.endings {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.reward-card {
+  background: var(--color-surface);
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-lg);
+  padding: 1rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  text-align: center;
+}
+
+.reward-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.reward-card.prefix {
+  border-color: var(--tile-prefix-border);
+}
+.reward-card.prefix:hover {
+  background: var(--tile-prefix);
+}
+
+.reward-card.root {
+  border-color: var(--tile-root-border);
+}
+.reward-card.root:hover {
+  background: var(--tile-root);
+}
+
+.reward-card.suffix {
+  border-color: var(--tile-suffix-border);
+}
+.reward-card.suffix:hover {
+  background: var(--tile-suffix);
+}
+
+.reward-card.ending {
+  border-color: #94a3b8;
+}
+.reward-card.ending:hover {
+  background: #f1f5f9;
+}
+
+.reward-particle,
+.reward-ending {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.reward-card.prefix .reward-particle { color: var(--tile-prefix-text); }
+.reward-card.root .reward-particle { color: var(--tile-root-text); }
+.reward-card.suffix .reward-particle { color: var(--tile-suffix-text); }
+.reward-ending { color: #475569; }
+.reward-ending::before { content: '-'; opacity: 0.5; }
+
+.reward-type {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.reward-meaning {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.reward-section {
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.reward-section.hidden {
+  display: none;
+}
+
+/* Game Over Modal */
+.game-over-content {
+  max-width: 400px;
+}
+
+.game-over-content h2 {
+  color: var(--color-error);
+}
+
+.game-over-reason {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.collected-particles {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.collected-particles h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+#collected-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#final-round {
+  color: var(--color-primary);
+}
+
+#final-total-score {
+  color: var(--color-success);
+}
+
+/* Responsive adjustments for roguelike */
+@media (max-width: 480px) {
+  .roguelike-panel {
+    padding: 0.5rem;
+  }
+
+  .roguelike-stat span:not(.label) {
+    font-size: 1.25rem;
+  }
+
+  .reward-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reward-grid.endings {
+    grid-template-columns: 1fr 1fr;
   }
 }

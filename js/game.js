@@ -5,6 +5,7 @@ class GameEngine {
     this.currentRound = null;
     this.maxGuesses = 5;
     this.difficulty = 'medium';
+    this.roguelikeMode = false;
   }
 
   async initialize() {
@@ -15,12 +16,20 @@ class GameEngine {
   }
 
   startNewRound() {
-    const particles = particleManager.selectForRound({
-      difficulty: this.difficulty,
-      prefixCount: 3,
-      suffixCount: 3,
-      rootCount: 4
-    });
+    let particles;
+
+    if (this.roguelikeMode) {
+      // Use roguelike particle pool
+      particles = roguelikeState.getAllAvailableParticles();
+    } else {
+      // Original behavior
+      particles = particleManager.selectForRound({
+        difficulty: this.difficulty,
+        prefixCount: 3,
+        suffixCount: 3,
+        rootCount: 4
+      });
+    }
 
     this.currentRound = {
       particles,
@@ -28,10 +37,31 @@ class GameEngine {
       guessHistory: [],
       bestWord: null,
       bestScore: 0,
-      startTime: Date.now()
+      startTime: Date.now(),
+      minWordLength: this.roguelikeMode ? roguelikeState.getMinWordLength() : 0
     };
 
     return particles;
+  }
+
+  checkRoundSuccess() {
+    if (!this.roguelikeMode || !this.currentRound) {
+      return { success: true };
+    }
+
+    const minLength = this.currentRound.minWordLength;
+    const bestWord = this.currentRound.bestWord;
+
+    if (!bestWord || bestWord.length < minLength) {
+      return {
+        success: false,
+        reason: 'failed_length',
+        required: minLength,
+        achieved: bestWord ? bestWord.length : 0
+      };
+    }
+
+    return { success: true, wordLength: bestWord.length };
   }
 
   submitGuess(word) {
@@ -95,6 +125,7 @@ class GameEngine {
     const { prefixes, suffixes, roots } = this.currentRound.particles;
     const usedParticles = [];
     let remaining = word;
+    let usedHelperEnding = null;
 
     // Try prefixes first (from the start of the word)
     for (const prefix of prefixes) {
@@ -102,6 +133,19 @@ class GameEngine {
         usedParticles.push(prefix);
         remaining = remaining.slice(prefix.particle.length);
         break; // Only allow one prefix
+      }
+    }
+
+    // In roguelike mode, check for helper endings before suffix check
+    if (this.roguelikeMode && roguelikeState.helperEndings.length > 0) {
+      // Sort by length descending to match longer endings first
+      const sortedEndings = [...roguelikeState.helperEndings].sort((a, b) => b.length - a.length);
+      for (const ending of sortedEndings) {
+        if (remaining.endsWith(ending)) {
+          usedHelperEnding = ending;
+          remaining = remaining.slice(0, -ending.length);
+          break;
+        }
       }
     }
 
@@ -139,6 +183,7 @@ class GameEngine {
     return {
       valid: usedParticles.length >= 2 || hasRoot,
       particlesUsed: usedParticles,
+      helperEndingUsed: usedHelperEnding,
       remaining
     };
   }
@@ -154,7 +199,7 @@ class GameEngine {
   getRoundSummary() {
     if (!this.currentRound) return null;
 
-    return {
+    const summary = {
       bestWord: this.currentRound.bestWord,
       bestScore: this.currentRound.bestScore,
       totalGuesses: this.currentRound.guesses.length,
@@ -163,6 +208,19 @@ class GameEngine {
       duration: Date.now() - this.currentRound.startTime,
       particles: this.currentRound.particles
     };
+
+    if (this.roguelikeMode) {
+      const roundCheck = this.checkRoundSuccess();
+      summary.roguelike = {
+        roundNumber: roguelikeState.currentRound,
+        minWordLength: this.currentRound.minWordLength,
+        roundPassed: roundCheck.success,
+        failReason: roundCheck.reason,
+        totalScore: roguelikeState.totalScore
+      };
+    }
+
+    return summary;
   }
 
   // Check if a word can be entirely composed of available particles using DP
@@ -282,6 +340,13 @@ class GameEngine {
 
   get isRoundOver() {
     return this.currentRound && this.currentRound.guesses.length >= this.maxGuesses;
+  }
+
+  setRoguelikeMode(enabled) {
+    this.roguelikeMode = enabled;
+    if (enabled) {
+      roguelikeState.startRun();
+    }
   }
 }
 

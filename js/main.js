@@ -10,6 +10,7 @@ class GameUI {
     this.selectedParticles = [];
     this.draggedChip = null;
     this.draggedIndex = null;
+    this.pendingRewards = null;
   }
 
   async init() {
@@ -32,17 +33,10 @@ class GameUI {
       game.onLoadProgress = (msg) => this.updateLoadingStatus(msg);
       await game.initialize();
 
-      this.updateLoadingStatus('Starting game...');
+      this.updateLoadingStatus('Ready!');
 
-      // Start first round
-      try {
-        this.startNewRound();
-      } catch (roundError) {
-        console.error('Failed to start round:', roundError);
-      }
-
-      // Switch to game screen (even if startNewRound had issues)
-      this.showScreen('game');
+      // Show mode selection
+      this.showScreen('mode');
 
     } catch (error) {
       this.updateLoadingStatus('Failed to load: ' + error.message);
@@ -99,11 +93,34 @@ class GameUI {
       this.startNewRound();
     });
 
-    // Play again button in modal
+    // Play again button in modal (classic mode)
     document.getElementById('play-again-btn').addEventListener('click', () => {
       this.hideModal();
       this.startNewRound();
     });
+
+    // Mode selection buttons
+    document.getElementById('classic-mode-btn').addEventListener('click', () => {
+      game.setRoguelikeMode(false);
+      this.startGame();
+    });
+
+    document.getElementById('roguelike-mode-btn').addEventListener('click', () => {
+      game.setRoguelikeMode(true);
+      this.startGame();
+    });
+
+    // New run button (game over modal)
+    document.getElementById('new-run-btn').addEventListener('click', () => {
+      this.hideGameOverModal();
+      this.showScreen('mode');
+    });
+  }
+
+  startGame() {
+    this.showScreen('game');
+    this.updateRoguelikeUI();
+    this.startNewRound();
   }
 
   startNewRound() {
@@ -114,6 +131,59 @@ class GameUI {
     this.updateBestWord();
     this.clearGuessHistory();
     this.particleSearch.value = '';
+    this.renderSelectedParticles();
+    this.updateCombinedWord();
+    this.updateRoguelikeUI();
+    this.renderHelperEndings();
+    this.particleSearch.focus();
+  }
+
+  updateRoguelikeUI() {
+    const panel = document.getElementById('roguelike-panel');
+    const newRoundBtn = document.getElementById('new-round-btn');
+
+    if (game.roguelikeMode) {
+      panel.classList.remove('hidden');
+      newRoundBtn.style.display = 'none';
+
+      document.getElementById('roguelike-round').textContent = roguelikeState.currentRound;
+      document.getElementById('min-length-req').textContent = roguelikeState.getMinWordLength();
+      document.getElementById('roguelike-total-score').textContent = roguelikeState.totalScore;
+    } else {
+      panel.classList.add('hidden');
+      newRoundBtn.style.display = '';
+    }
+  }
+
+  renderHelperEndings() {
+    const section = document.getElementById('helper-endings-section');
+    const container = document.getElementById('helper-endings-tiles');
+
+    if (!game.roguelikeMode || roguelikeState.helperEndings.length === 0) {
+      section.classList.add('hidden');
+      return;
+    }
+
+    section.classList.remove('hidden');
+    container.innerHTML = '';
+
+    for (const ending of roguelikeState.helperEndings) {
+      const tile = document.createElement('span');
+      tile.className = 'helper-ending-tile';
+      tile.textContent = ending;
+      tile.title = 'Helper ending - adds to your word';
+      tile.addEventListener('click', () => this.addHelperEndingToWord(ending));
+      container.appendChild(tile);
+    }
+  }
+
+  addHelperEndingToWord(ending) {
+    // Add helper ending as a pseudo-particle for display
+    this.selectedParticles.push({
+      particle: ending,
+      type: 'ending',
+      meaning: 'Helper ending'
+    });
     this.renderSelectedParticles();
     this.updateCombinedWord();
     this.particleSearch.focus();
@@ -435,10 +505,36 @@ class GameUI {
 
     // Check if round is over
     if (game.isRoundOver) {
-      setTimeout(() => this.showRoundSummary(), 500);
+      setTimeout(() => this.handleRoundComplete(), 500);
     }
 
     this.particleSearch.focus();
+  }
+
+  handleRoundComplete() {
+    const summary = game.getRoundSummary();
+
+    if (game.roguelikeMode) {
+      const roundCheck = game.checkRoundSuccess();
+
+      if (!roundCheck.success) {
+        // Game over - failed to meet minimum length
+        roguelikeState.endRun('failed_length');
+        this.showGameOver(summary);
+        return;
+      }
+
+      // Round passed - add score and show rewards
+      roguelikeState.totalScore += summary.bestScore;
+      this.updateRoguelikeUI();
+
+      // Generate and show reward selection
+      this.pendingRewards = roguelikeState.generateRewardOptions();
+      this.showRewardSelection(summary);
+    } else {
+      // Classic mode
+      this.showRoundSummary();
+    }
   }
 
   shakeInput() {
@@ -549,6 +645,138 @@ class GameUI {
 
   hideModal() {
     document.getElementById('results-modal').classList.add('hidden');
+  }
+
+  showRewardSelection(summary) {
+    const modal = document.getElementById('reward-modal');
+
+    // Show round summary
+    document.getElementById('reward-best-word').textContent = summary.bestWord || 'None';
+    document.getElementById('reward-score').textContent = summary.bestScore;
+
+    // Render particle rewards
+    const particleContainer = document.getElementById('reward-particles');
+    particleContainer.innerHTML = '';
+
+    this.pendingRewards.particles.forEach(particle => {
+      const card = this.createRewardCard(particle, 'particle');
+      card.addEventListener('click', () => this.selectReward(particle, 'particle'));
+      particleContainer.appendChild(card);
+    });
+
+    // Render ending rewards if available
+    const endingsSection = document.getElementById('reward-endings-section');
+    const endingsContainer = document.getElementById('reward-endings');
+
+    if (this.pendingRewards.endings && this.pendingRewards.endings.length > 0) {
+      endingsSection.classList.remove('hidden');
+      endingsContainer.innerHTML = '';
+
+      this.pendingRewards.endings.forEach(ending => {
+        const card = this.createRewardCard(ending, 'ending');
+        card.addEventListener('click', () => this.selectReward(ending, 'ending'));
+        endingsContainer.appendChild(card);
+      });
+    } else {
+      endingsSection.classList.add('hidden');
+    }
+
+    modal.classList.remove('hidden');
+  }
+
+  createRewardCard(item, type) {
+    const card = document.createElement('div');
+
+    if (type === 'particle') {
+      card.className = `reward-card ${item.type}`;
+      card.innerHTML = `
+        <div class="reward-particle">${item.particle}</div>
+        <div class="reward-type">${item.type}</div>
+        <div class="reward-meaning">${item.meaning}</div>
+      `;
+    } else {
+      card.className = 'reward-card ending';
+      card.innerHTML = `
+        <div class="reward-ending">${item.ending}</div>
+        <div class="reward-type">Helper Ending</div>
+        <div class="reward-meaning">${item.meaning}</div>
+      `;
+    }
+
+    return card;
+  }
+
+  selectReward(item, type) {
+    if (type === 'particle') {
+      roguelikeState.addParticle(item);
+    } else {
+      roguelikeState.addHelperEnding(item.ending);
+    }
+
+    this.hideRewardModal();
+    roguelikeState.advanceRound();
+    this.startNewRound();
+  }
+
+  hideRewardModal() {
+    document.getElementById('reward-modal').classList.add('hidden');
+    this.pendingRewards = null;
+  }
+
+  showGameOver(summary) {
+    const modal = document.getElementById('game-over-modal');
+
+    // Set reason
+    const minLength = summary.roguelike?.minWordLength || roguelikeState.getMinWordLength();
+    const achieved = summary.bestWord ? summary.bestWord.length : 0;
+    document.getElementById('game-over-reason').textContent =
+      `Needed a ${minLength}+ letter word, but your best was ${achieved} letters.`;
+
+    // Set stats
+    document.getElementById('final-round').textContent = roguelikeState.currentRound;
+    document.getElementById('final-total-score').textContent = roguelikeState.totalScore;
+
+    // Show collected particles
+    this.renderCollectedParticles();
+
+    modal.classList.remove('hidden');
+  }
+
+  renderCollectedParticles() {
+    const container = document.getElementById('collected-list');
+    container.innerHTML = '';
+
+    const pool = roguelikeState.permanentPool;
+    const allCollected = [
+      ...pool.prefixes.map(p => ({ ...p, type: 'prefix' })),
+      ...pool.roots.map(p => ({ ...p, type: 'root' })),
+      ...pool.suffixes.map(p => ({ ...p, type: 'suffix' }))
+    ];
+
+    if (allCollected.length === 0 && roguelikeState.helperEndings.length === 0) {
+      container.innerHTML = '<span style="color: var(--color-text-muted)">None collected</span>';
+      return;
+    }
+
+    allCollected.forEach(p => {
+      const chip = document.createElement('span');
+      chip.className = `mini-particle ${p.type}`;
+      chip.textContent = p.particle;
+      container.appendChild(chip);
+    });
+
+    roguelikeState.helperEndings.forEach(ending => {
+      const chip = document.createElement('span');
+      chip.className = 'helper-ending-tile';
+      chip.style.fontSize = '0.8rem';
+      chip.style.padding = '0.2rem 0.5rem';
+      chip.textContent = ending;
+      container.appendChild(chip);
+    });
+  }
+
+  hideGameOverModal() {
+    document.getElementById('game-over-modal').classList.add('hidden');
   }
 
   showScreen(screenName) {

@@ -14,6 +14,21 @@
       <p class="tagline">Build the longest German word!</p>
     </header>
 
+    <!-- Mode Selection Screen -->
+    <div id="mode-screen" class="screen hidden">
+      <div class="mode-selection">
+        <h2>Choose Game Mode</h2>
+        <button id="classic-mode-btn" class="btn-mode">
+          <span class="mode-title">Classic Mode</span>
+          <span class="mode-desc">Random particles each round</span>
+        </button>
+        <button id="roguelike-mode-btn" class="btn-mode roguelike">
+          <span class="mode-title">Roguelike Mode</span>
+          <span class="mode-desc">Build your word toolkit, increasing difficulty</span>
+        </button>
+      </div>
+    </div>
+
     <!-- Loading Screen -->
     <div id="loading-screen" class="screen">
       <div class="loader"></div>
@@ -22,6 +37,22 @@
 
     <!-- Game Screen -->
     <div id="game-screen" class="screen hidden">
+      <!-- Roguelike Status Panel -->
+      <div id="roguelike-panel" class="roguelike-panel hidden">
+        <div class="roguelike-stat">
+          <span class="label">Round</span>
+          <span id="roguelike-round">1</span>
+        </div>
+        <div class="roguelike-stat requirement">
+          <span class="label">Min Length</span>
+          <span id="min-length-req">4</span>
+        </div>
+        <div class="roguelike-stat">
+          <span class="label">Total Score</span>
+          <span id="roguelike-total-score">0</span>
+        </div>
+      </div>
+
       <!-- Score Display -->
       <div class="score-panel">
         <div class="best-word-display">
@@ -47,6 +78,10 @@
         <div class="particle-section">
           <h3>Suffixes</h3>
           <div id="suffix-tiles" class="tile-container"></div>
+        </div>
+        <div id="helper-endings-section" class="particle-section helper-endings hidden">
+          <h3>Helper Endings</h3>
+          <div id="helper-endings-tiles" class="tile-container"></div>
         </div>
       </div>
 
@@ -88,7 +123,7 @@
       </div>
     </div>
 
-    <!-- Results Modal -->
+    <!-- Results Modal (Classic Mode) -->
     <div id="results-modal" class="modal hidden">
       <div class="modal-content">
         <h2>Round Complete!</h2>
@@ -113,12 +148,52 @@
         <button id="play-again-btn" class="btn-primary">Play Again</button>
       </div>
     </div>
+
+    <!-- Reward Selection Modal (Roguelike Mode) -->
+    <div id="reward-modal" class="modal hidden">
+      <div class="modal-content reward-modal-content">
+        <h2>Round Complete!</h2>
+        <div class="reward-summary">
+          <p>Best word: <strong id="reward-best-word"></strong> (<span id="reward-score"></span> pts)</p>
+        </div>
+        <p class="reward-instruction">Choose a reward to add to your toolkit:</p>
+        <div id="reward-particles" class="reward-grid"></div>
+        <div id="reward-endings-section" class="reward-section hidden">
+          <p class="reward-instruction">Or choose a helper ending:</p>
+          <div id="reward-endings" class="reward-grid endings"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal (Roguelike Mode) -->
+    <div id="game-over-modal" class="modal hidden">
+      <div class="modal-content game-over-content">
+        <h2>Run Over</h2>
+        <p id="game-over-reason" class="game-over-reason"></p>
+        <div class="final-stats">
+          <div class="stat-row">
+            <span class="stat-label">Rounds Survived:</span>
+            <span id="final-round" class="stat-value"></span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Total Score:</span>
+            <span id="final-total-score" class="stat-value"></span>
+          </div>
+        </div>
+        <div id="collected-particles" class="collected-particles">
+          <h4>Collected Particles:</h4>
+          <div id="collected-list"></div>
+        </div>
+        <button id="new-run-btn" class="btn-primary">Start New Run</button>
+      </div>
+    </div>
   </div>
 
   <!-- Scripts -->
   <script src="js/dictionary.js"></script>
   <script src="js/particles.js"></script>
   <script src="js/scoring.js"></script>
+  <script src="js/roguelike.js"></script>
   <script src="js/game.js"></script>
   <script src="js/main.js"></script>
 </body>
