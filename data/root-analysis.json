@@ -1,0 +1,4230 @@
+{
+  "analyzedAt": "2026-03-04T17:55:41.357Z",
+  "dictionarySize": 1908815,
+  "totalRoots": 283,
+  "thresholds": {
+    "p75": 5759,
+    "p50": 2754,
+    "p25": 1172
+  },
+  "results": [
+    {
+      "root": "end",
+      "meaning": "end",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 100956,
+      "sampleWords": [
+        "aalend",
+        "aalende",
+        "aalendem",
+        "aalenden",
+        "aalender"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "alt",
+      "meaning": "old",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 38420,
+      "sampleWords": [
+        "aalt",
+        "aalte",
+        "aalten",
+        "aaltest",
+        "aaltet"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "ort",
+      "meaning": "place",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 29534,
+      "sampleWords": [
+        "abbaufortschritt",
+        "abbaufortschritts",
+        "abbaufortschrittsmessung",
+        "abbaufortschrittsmessungen",
+        "abbauort"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "ess",
+      "meaning": "eat",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 29285,
+      "sampleWords": [
+        "aasfressend",
+        "aasfressende",
+        "aasfressendem",
+        "aasfressenden",
+        "aasfressender"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "geb",
+      "meaning": "give",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 25295,
+      "sampleWords": [
+        "aalfangergebnis",
+        "aalfangergebnisse",
+        "aalfangergebnissen",
+        "aalfangergebnisses",
+        "abbaugebiet"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "bau",
+      "meaning": "build",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 24196,
+      "sampleWords": [
+        "abbau",
+        "abbauarbeit",
+        "abbauarbeiten",
+        "abbaubahn",
+        "abbaubahnen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "üb",
+      "meaning": "practice",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 22891,
+      "sampleWords": [
+        "abbildungsübersicht",
+        "abbildungsübersichten",
+        "abfallkübel",
+        "abfallkübeln",
+        "abfallkübels"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "teil",
+      "meaning": "share/divide",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 21815,
+      "sampleWords": [
+        "abbildungsteil",
+        "abbildungsteils",
+        "abdampfteil",
+        "abdampfteile",
+        "abdampfteilen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "eng",
+      "meaning": "narrow/tight",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 21125,
+      "sampleWords": [
+        "abbaumenge",
+        "abbaumengen",
+        "abbildungsstrahlengang",
+        "abbildungsstrahlenganges",
+        "abbruchsprengung"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "fahr",
+      "meaning": "drive/travel",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 20165,
+      "sampleWords": [
+        "abbauverfahren",
+        "abbauverfahrens",
+        "abbildungsverfahren",
+        "abbildungsverfahrens",
+        "abbrucherfahrung"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "stell",
+      "meaning": "place/put",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 20157,
+      "sampleWords": [
+        "abbaustelle",
+        "abbaustellen",
+        "abbaustellung",
+        "abbestellbar",
+        "abbestellbare"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "halt",
+      "meaning": "hold",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 18691,
+      "sampleWords": [
+        "abbauverhalten",
+        "abbauverhaltens",
+        "abbildungsverhalten",
+        "abbildungsverhaltens",
+        "abbindeverhalten"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "halt",
+      "meaning": "hold/stop",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 18691,
+      "sampleWords": [
+        "abbauverhalten",
+        "abbauverhaltens",
+        "abbildungsverhalten",
+        "abbildungsverhaltens",
+        "abbindeverhalten"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "bild",
+      "meaning": "picture/image",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 16656,
+      "sampleWords": [
+        "abbild",
+        "abbildbar",
+        "abbildbare",
+        "abbildbarem",
+        "abbildbaren"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "reis",
+      "meaning": "tear",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 16364,
+      "sampleWords": [
+        "abbildungskreis",
+        "abbildungskreise",
+        "abbildungskreisen",
+        "abbildungskreises",
+        "abbruchpreis"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "reis",
+      "meaning": "travel",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 16364,
+      "sampleWords": [
+        "abbildungskreis",
+        "abbildungskreise",
+        "abbildungskreisen",
+        "abbildungskreises",
+        "abbruchpreis"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "reich",
+      "meaning": "rich/realm",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 16208,
+      "sampleWords": [
+        "abbaubereich",
+        "abbaubereiche",
+        "abbaubereichen",
+        "abbaubereiches",
+        "abbaubereichs"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "acht",
+      "meaning": "pay attention",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 15534,
+      "sampleWords": [
+        "abbracht",
+        "abbrachte",
+        "abbrachten",
+        "abbrachtest",
+        "abbrachtet"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "land",
+      "meaning": "land/country",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 14348,
+      "sampleWords": [
+        "abbauland",
+        "abbaulandes",
+        "abendland",
+        "abendlandes",
+        "abendlandfahrt"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "stand",
+      "meaning": "state",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 14310,
+      "sampleWords": [
+        "aalbestand",
+        "aalbestandes",
+        "aalbestands",
+        "abbaugegenstand",
+        "abbauzustand"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "tier",
+      "meaning": "animal",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 13964,
+      "sampleWords": [
+        "aaltierchen",
+        "aaltierchens",
+        "abdekantiere",
+        "abdekantieren",
+        "abdekantierend"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "hand",
+      "meaning": "hand",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 13894,
+      "sampleWords": [
+        "abendhandschuhe",
+        "abendhandschuhen",
+        "abfallbehandlung",
+        "abfallbehandlungen",
+        "abfallbehandlungsanlage"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "arbeit",
+      "meaning": "work",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 13824,
+      "sampleWords": [
+        "abarbeite",
+        "abarbeiten",
+        "abarbeitend",
+        "abarbeitende",
+        "abarbeitendem"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "arbeit",
+      "meaning": "work",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 13824,
+      "sampleWords": [
+        "abarbeite",
+        "abarbeiten",
+        "abarbeitend",
+        "abarbeitende",
+        "abarbeitendem"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "zeit",
+      "meaning": "time",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 13725,
+      "sampleWords": [
+        "abarbeitungszeit",
+        "abarbeitungszeiten",
+        "abbasidenzeit",
+        "abbauzeit",
+        "abbauzeiten"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "recht",
+      "meaning": "right/correct",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 13446,
+      "sampleWords": [
+        "abänderungsrecht",
+        "abänderungsrechte",
+        "abänderungsrechten",
+        "abänderungsrechtes",
+        "abbauberechtigung"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "dien",
+      "meaning": "serve",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 13346,
+      "sampleWords": [
+        "abbildungsmedien",
+        "abdiene",
+        "abdienen",
+        "abdienend",
+        "abdienende"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "spiel",
+      "meaning": "game",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 13021,
+      "sampleWords": [
+        "abendspielleiter",
+        "abendspielleitern",
+        "abendspielleiters",
+        "abendspielleitung",
+        "abendspielleitungen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "spiel",
+      "meaning": "play",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 13021,
+      "sampleWords": [
+        "abendspielleiter",
+        "abendspielleitern",
+        "abendspielleiters",
+        "abendspielleitung",
+        "abendspielleitungen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "rück",
+      "meaning": "back",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 12892,
+      "sampleWords": [
+        "abbeizerrückstände",
+        "abbeizerrückständen",
+        "abdampfrückstand",
+        "abdampfrückstände",
+        "abdampfrückständen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "weg",
+      "meaning": "way/path",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 12538,
+      "sampleWords": [
+        "abbauweg",
+        "abbauwege",
+        "abbauwegen",
+        "abfahrtsweg",
+        "abfahrtswege"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "trag",
+      "meaning": "carry/wear",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 12535,
+      "sampleWords": [
+        "abänderungsantrag",
+        "abänderungsantrages",
+        "abänderungsantrags",
+        "abbruchauftrag",
+        "abbruchauftrages"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "setz",
+      "meaning": "set/put",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 11840,
+      "sampleWords": [
+        "abänderungsgesetz",
+        "abänderungsgesetze",
+        "abänderungsgesetzen",
+        "abänderungsgesetzes",
+        "abbildungsgesetz"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "tag",
+      "meaning": "day",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 11595,
+      "sampleWords": [
+        "abfahrtstag",
+        "abfahrtstage",
+        "abfahrtstagen",
+        "abfahrtstages",
+        "abflugtag"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "hoch",
+      "meaning": "high/tall",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 11145,
+      "sampleWords": [
+        "abendhochschule",
+        "abendhochschulen",
+        "abgeordnetenhochhaus",
+        "abgeordnetenhochhäuser",
+        "abgeordnetenhochhäusern"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "wasser",
+      "meaning": "water",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 10826,
+      "sampleWords": [
+        "abfallwasser",
+        "abfangwasser",
+        "abfangwassern",
+        "abfangwassers",
+        "abflusswasser"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "berg",
+      "meaning": "mountain",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 10778,
+      "sampleWords": [
+        "abendbergwerk",
+        "abendbergwerke",
+        "abendbergwerken",
+        "abendbergwerks",
+        "abensberg"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "rund",
+      "meaning": "round",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 10744,
+      "sampleWords": [
+        "abbruchgrundstück",
+        "abbruchgrundstücke",
+        "abbruchgrundstücken",
+        "abbruchgrundstücks",
+        "abgerundet"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "leg",
+      "meaning": "lay/put",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 10431,
+      "sampleWords": [
+        "abbildungslegende",
+        "abgabenangelegenheit",
+        "abgabenangelegenheiten",
+        "abgelegen",
+        "abgelegene"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "haus",
+      "meaning": "house",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 10320,
+      "sampleWords": [
+        "abbruchhaus",
+        "abbruchhauses",
+        "abgeordnetenhaus",
+        "abgeordnetenhauses",
+        "abgeordnetenhausfraktion"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "lunge",
+      "meaning": "lung",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 9959,
+      "sampleWords": [
+        "abbestellungen",
+        "abbildungssammlungen",
+        "abdeckelungen",
+        "abdrosselungen",
+        "abduktionsstellungen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "lauf",
+      "meaning": "run",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 9715,
+      "sampleWords": [
+        "aareschlaufe",
+        "abarbeitungslauf",
+        "abarbeitungslaufs",
+        "abendlauf",
+        "abendlaufes"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "komm",
+      "meaning": "come",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 9545,
+      "sampleWords": [
+        "abbekomme",
+        "abbekommen",
+        "abbekommens",
+        "abbekommst",
+        "abbekommt"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "geh",
+      "meaning": "go/walk",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 9511,
+      "sampleWords": [
+        "abdampfgehäuse",
+        "abdampfgehäusen",
+        "abdampfgehäuses",
+        "abfindungsgehalt",
+        "abfindungsgehälter"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "buch",
+      "meaning": "book",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 9087,
+      "sampleWords": [
+        "aarhusbucht",
+        "abbuche",
+        "abbuchen",
+        "abbuchend",
+        "abbuchende"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "such",
+      "meaning": "search",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 8938,
+      "sampleWords": [
+        "abdichtungsversuch",
+        "abdichtungsversuche",
+        "abdichtungsversuchen",
+        "abdichtungsversuchs",
+        "abendmahlbesuch"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "raum",
+      "meaning": "room/space",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 8494,
+      "sampleWords": [
+        "abbauhohlraum",
+        "abbauhohlraums",
+        "abbauraum",
+        "abbauraumes",
+        "abbauzeitraum"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "frei",
+      "meaning": "free",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 8279,
+      "sampleWords": [
+        "abbildungsfreiheit",
+        "abbildungsfreiheiten",
+        "abdruckfrei",
+        "abdruckfreie",
+        "abdruckfreiem"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "stein",
+      "meaning": "stone",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 8257,
+      "sampleWords": [
+        "abbruchstein",
+        "abbruchsteine",
+        "abbruchsteinen",
+        "abbruchsteins",
+        "abdeckstein"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "nah",
+      "meaning": "near/close",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 8215,
+      "sampleWords": [
+        "aalentnahme",
+        "aalentnahmen",
+        "aalschutzmaßnahme",
+        "aalschutzmaßnahmen",
+        "abbaumaßnahme"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "les",
+      "meaning": "read",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 8100,
+      "sampleWords": [
+        "aales",
+        "aaretales",
+        "abaxiales",
+        "abdominales",
+        "abdominelles"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "arm",
+      "meaning": "arm",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 8035,
+      "sampleWords": [
+        "abfallarm",
+        "abfallarme",
+        "abfallarmem",
+        "abfallarmen",
+        "abfallarmer"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "führ",
+      "meaning": "lead",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 7920,
+      "sampleWords": [
+        "abbauführung",
+        "abbauführungen",
+        "abendaufführung",
+        "abendaufführungen",
+        "abendführung"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "mess",
+      "meaning": "measure",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 7812,
+      "sampleWords": [
+        "abbaufortschrittsmessung",
+        "abbaufortschrittsmessungen",
+        "abendmahlsmesse",
+        "abendmahlsmessen",
+        "abendmesse"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "licht",
+      "meaning": "light",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 7698,
+      "sampleWords": [
+        "abbiegelicht",
+        "abbiegelichter",
+        "abbiegelichtern",
+        "abbiegelichtes",
+        "abblendlicht"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "mal",
+      "meaning": "paint/draw",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 7563,
+      "sampleWords": [
+        "abermalige",
+        "abermaligem",
+        "abermaligen",
+        "abermaliger",
+        "abermaliges"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "fall",
+      "meaning": "fall",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 7545,
+      "sampleWords": [
+        "abbiegeunfall",
+        "abbiegeunfalls",
+        "abbruchfall",
+        "abbruchfalls",
+        "abfall"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "leb",
+      "meaning": "live",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 7455,
+      "sampleWords": [
+        "abdeckklebeband",
+        "abdeckklebebandes",
+        "abdichtklebeband",
+        "abdichtklebebänder",
+        "abdichtklebebändern"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "feld",
+      "meaning": "field",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 7419,
+      "sampleWords": [
+        "abbaufeld",
+        "abbaufelder",
+        "abbaufeldern",
+        "abbaufeldes",
+        "abfertigungsfeld"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "schlag",
+      "meaning": "hit/beat",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 6563,
+      "sampleWords": [
+        "abänderungsvorschlag",
+        "abänderungsvorschlages",
+        "abänderungsvorschlags",
+        "abbildungsvorschlag",
+        "abbildungsvorschlages"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "schlag",
+      "meaning": "beat (heart)",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 6563,
+      "sampleWords": [
+        "abänderungsvorschlag",
+        "abänderungsvorschlages",
+        "abänderungsvorschlags",
+        "abbildungsvorschlag",
+        "abbildungsvorschlages"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "luft",
+      "meaning": "air",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 6491,
+      "sampleWords": [
+        "abendluft",
+        "abluft",
+        "abluftanalytik",
+        "abluftanlage",
+        "abluftanlagen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "lern",
+      "meaning": "learn",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 6343,
+      "sampleWords": [
+        "abballern",
+        "abbildungsfehlern",
+        "abbruchfehlern",
+        "abendbrottellern",
+        "abendfehlern"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "nehm",
+      "meaning": "take",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 6342,
+      "sampleWords": [
+        "abbaugenehmigung",
+        "abbaugenehmigungen",
+        "abbruchgenehmigung",
+        "abbruchgenehmigungen",
+        "abbruchunternehmen"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "neu",
+      "meaning": "new",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 6186,
+      "sampleWords": [
+        "abonnementserneuerung",
+        "abonnementserneuerungen",
+        "abwasserneutralisation",
+        "abzugsneujustierung",
+        "achthundertneun"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "lass",
+      "meaning": "let/leave",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 6182,
+      "sampleWords": [
+        "abbildungsklasse",
+        "abbildungsklassen",
+        "abendklasse",
+        "abendklassen",
+        "abenteurerklasse"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "lang",
+      "meaning": "long",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 6069,
+      "sampleWords": [
+        "aalangelfischerei",
+        "aalangeln",
+        "aalangelns",
+        "abgottschlange",
+        "abklang"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "zahl",
+      "meaning": "pay",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 5862,
+      "sampleWords": [
+        "abbezahlbar",
+        "abbezahlbare",
+        "abbezahlbarem",
+        "abbezahlbaren",
+        "abbezahlbarer"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "lehr",
+      "meaning": "teach",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5817,
+      "sampleWords": [
+        "abendmahlslehre",
+        "abendmahlslehren",
+        "abenteuerlehrgarten",
+        "abenteuerlehrgärten",
+        "abenteuerlehrgartens"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "roll",
+      "meaning": "roll",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5806,
+      "sampleWords": [
+        "abfahrtskontrolle",
+        "abfahrtskontrollen",
+        "abflugkontrolle",
+        "abflugkontrollen",
+        "abflusskontrolle"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "ohr",
+      "meaning": "ear",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 5759,
+      "sampleWords": [
+        "abdampfrohr",
+        "abdampfrohre",
+        "abdampfrohren",
+        "abdampfrohrs",
+        "abfallrohr"
+      ],
+      "suggestedCommonality": "very_common"
+    },
+    {
+      "root": "voll",
+      "meaning": "full",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 5749,
+      "sampleWords": [
+        "ablassvollmacht",
+        "ablassvollmachten",
+        "abschlussvollmacht",
+        "abschlussvollmachten",
+        "absichtsvoll"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "schrei",
+      "meaning": "scream",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5743,
+      "sampleWords": [
+        "abendmahlsschrein",
+        "abendmahlsschreins",
+        "abfertigungsschreibtische",
+        "abfertigungsschreibtischen",
+        "abhängigkeitsbeschreibung"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "eigen",
+      "meaning": "own",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 5731,
+      "sampleWords": [
+        "abbildungseigenschaft",
+        "abbildungseigenschaften",
+        "abfahrtsanzeigen",
+        "abfahrtsbahnsteigen",
+        "abfalleigenschaft"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "stadt",
+      "meaning": "city",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 5719,
+      "sampleWords": [
+        "ackerbürgerstadt",
+        "agrarkleinstadt",
+        "agrarstadt",
+        "akademikerstadt",
+        "albstadt"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "gleich",
+      "meaning": "same/equal",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 5579,
+      "sampleWords": [
+        "abbildungsgleichung",
+        "abbildungsgleichungen",
+        "abfindungsvergleich",
+        "abfindungsvergleiche",
+        "abfindungsvergleichen"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "prob",
+      "meaning": "try/test",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5578,
+      "sampleWords": [
+        "abdeckprobe",
+        "abdeckproben",
+        "abendmahlsprobe",
+        "abendmahlsproben",
+        "abfallprobe"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "stern",
+      "meaning": "star",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 5527,
+      "sampleWords": [
+        "abbildungsregistern",
+        "abendstern",
+        "abendsterne",
+        "abendsternen",
+        "abendsternes"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "mein",
+      "meaning": "mean/think",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 5510,
+      "sampleWords": [
+        "abendmahlgemeinschaft",
+        "abendmahlgemeinschaften",
+        "abendmahlsgemeinschaft",
+        "abendmahlsgemeinschaften",
+        "abendmahlsgemeinschaftserklärung"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "schluss",
+      "meaning": "close/end",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5482,
+      "sampleWords": [
+        "abfangschnellschlussventil",
+        "abfangschnellschlussventile",
+        "abfangschnellschlussventilen",
+        "abfangschnellschlussventils",
+        "abflussanschluss"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "kauf",
+      "meaning": "buy",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 5446,
+      "sampleWords": [
+        "abdeckaufgabe",
+        "abdeckaufgaben",
+        "abendverkauf",
+        "abendverkaufes",
+        "abendverkaufs"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wach",
+      "meaning": "awake",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 5387,
+      "sampleWords": [
+        "abdruckwachs",
+        "abdruckwachses",
+        "abendwache",
+        "abflusszuwachs",
+        "abflusszuwachses"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wach",
+      "meaning": "wake",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5387,
+      "sampleWords": [
+        "abdruckwachs",
+        "abdruckwachses",
+        "abendwache",
+        "abflusszuwachs",
+        "abflusszuwachses"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "plan",
+      "meaning": "plan",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5276,
+      "sampleWords": [
+        "abbauplan",
+        "abbauplanes",
+        "abbauplanung",
+        "abbauplanungen",
+        "abbruchplan"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "weit",
+      "meaning": "far/wide",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 5180,
+      "sampleWords": [
+        "abendweite",
+        "absatzausweitung",
+        "absatzausweitungen",
+        "abschlusszweiteiler",
+        "abschlusszweiteilern"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "ruf",
+      "meaning": "call",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 5177,
+      "sampleWords": [
+        "abberufe",
+        "abberufen",
+        "abberufend",
+        "abberufende",
+        "abberufendem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "jahr",
+      "meaning": "year",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 5097,
+      "sampleWords": [
+        "abenteuerjahr",
+        "abenteuerjahre",
+        "abenteuerjahren",
+        "abenteuerjahres",
+        "abenteuerjahrs"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "hör",
+      "meaning": "hear",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4960,
+      "sampleWords": [
+        "abendchöre",
+        "abendchören",
+        "abgabenbehörde",
+        "abgabenbehörden",
+        "abgehört"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "hör",
+      "meaning": "stop/hear",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4960,
+      "sampleWords": [
+        "abendchöre",
+        "abendchören",
+        "abgabenbehörde",
+        "abgabenbehörden",
+        "abgehört"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "folg",
+      "meaning": "follow",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 4884,
+      "sampleWords": [
+        "abarbeitungsfolge",
+        "abarbeitungsreihenfolge",
+        "abarbeitungsreihenfolgen",
+        "abfolge",
+        "abfolgen"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "handel",
+      "meaning": "act/trade",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 4824,
+      "sampleWords": [
+        "abgashandel",
+        "abgashandeln",
+        "abgashandels",
+        "abgehandelt",
+        "abgehandelte"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "schreib",
+      "meaning": "write",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4792,
+      "sampleWords": [
+        "abfertigungsschreibtische",
+        "abfertigungsschreibtischen",
+        "abhängigkeitsbeschreibung",
+        "abhängigkeitsbeschreibungen",
+        "abkürzungsschreibweise"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "sitz",
+      "meaning": "sit",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4779,
+      "sampleWords": [
+        "abendsitzung",
+        "abendsitzungen",
+        "abgeordnetenhaussitzung",
+        "abgeordnetenhaussitzungen",
+        "abgeordnetensitz"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "bind",
+      "meaning": "bind/tie",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 4761,
+      "sampleWords": [
+        "abbinde",
+        "abbindeanlage",
+        "abbindeanlagen",
+        "abbindebeschleuniger",
+        "abbindebeschleunigern"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "hilf",
+      "meaning": "help",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4624,
+      "sampleWords": [
+        "abbildungshilfe",
+        "abbildungshilfen",
+        "abbildungshilfsfläche",
+        "abbildungshilfsflächen",
+        "abgeschilfert"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "leben",
+      "meaning": "life",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 4546,
+      "sampleWords": [
+        "abenteuerleben",
+        "abenteuerlebens",
+        "abkleben",
+        "abklebend",
+        "abklebende"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "sicht",
+      "meaning": "sight",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 4505,
+      "sampleWords": [
+        "abbiegeabsicht",
+        "abbildungsübersicht",
+        "abbildungsübersichten",
+        "abendansicht",
+        "abendsichtbarkeit"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "schrift",
+      "meaning": "writing",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 4488,
+      "sampleWords": [
+        "abbildungsvorschrift",
+        "abbildungsvorschriften",
+        "abendmahlsschrift",
+        "abendmahlsschriften",
+        "abenteuerschriftsteller"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "mach",
+      "meaning": "make/do",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4385,
+      "sampleWords": [
+        "abgemacht",
+        "abgemachte",
+        "abgemachtem",
+        "abgemachten",
+        "abgemachter"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "rechn",
+      "meaning": "calculate",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 4385,
+      "sampleWords": [
+        "abakusrechnen",
+        "abakusrechnens",
+        "abflussberechnung",
+        "abflussberechnungen",
+        "abgasverlustberechnung"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "baum",
+      "meaning": "tree",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 4293,
+      "sampleWords": [
+        "abbaumaschine",
+        "abbaumaschinen",
+        "abbaumaßnahme",
+        "abbaumaßnahmen",
+        "abbaumaterial"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "kind",
+      "meaning": "child",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 4271,
+      "sampleWords": [
+        "aboriginekind",
+        "aboriginekinder",
+        "aboriginekindern",
+        "aboriginekindes",
+        "achtmonatskind"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "erde",
+      "meaning": "earth",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 4221,
+      "sampleWords": [
+        "abdominalbeschwerden",
+        "aberdeen",
+        "aberdeens",
+        "abwasserdesinfektion",
+        "achillessehnenbeschwerden"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "seh",
+      "meaning": "see",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4191,
+      "sampleWords": [
+        "abgesehen",
+        "ablösehilfe",
+        "ablösehilfen",
+        "abofernsehen",
+        "abofernsehens"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "kraft",
+      "meaning": "power",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 4164,
+      "sampleWords": [
+        "ablenkungskraft",
+        "abschiebekraft",
+        "absorptionskraft",
+        "abstoßungskraft",
+        "abwehrkraft"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wort",
+      "meaning": "word",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 4109,
+      "sampleWords": [
+        "abendmahlswort",
+        "abendmahlsworte",
+        "abendmahlsworten",
+        "abkürzungswort",
+        "abkürzungsworte"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wohn",
+      "meaning": "live/dwell",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 4066,
+      "sampleWords": [
+        "abkürzungsgewohnheit",
+        "abkürzungsgewohnheiten",
+        "ackerbaugewohnheit",
+        "ackerbaugewohnheiten",
+        "adelswohnsitz"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "feuer",
+      "meaning": "fire",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 3993,
+      "sampleWords": [
+        "abfeuere",
+        "abfeuern",
+        "abfeuernd",
+        "abfeuernde",
+        "abfeuerndem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "kenn",
+      "meaning": "know (person)",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 3948,
+      "sampleWords": [
+        "aberkenne",
+        "aberkennen",
+        "aberkennend",
+        "aberkennende",
+        "aberkennendem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wissen",
+      "meaning": "knowledge",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 3887,
+      "sampleWords": [
+        "abgrenzungswissen",
+        "abgrenzungswissens",
+        "abiturwissen",
+        "abiturwissens",
+        "ackerbauwissenschaft"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "zieh",
+      "meaning": "pull/draw",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 3866,
+      "sampleWords": [
+        "abbildbeziehung",
+        "abbildbeziehungen",
+        "abbildungsbeziehung",
+        "abbildungsbeziehungen",
+        "aberziehe"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "fang",
+      "meaning": "catch",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3859,
+      "sampleWords": [
+        "aalfang",
+        "aalfangergebnis",
+        "aalfangergebnisse",
+        "aalfangergebnissen",
+        "aalfangergebnisses"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "nutz",
+      "meaning": "use",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3803,
+      "sampleWords": [
+        "abgasnutzung",
+        "abgenutzt",
+        "abgenutzte",
+        "abgenutztem",
+        "abgenutzten"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "mann",
+      "meaning": "man",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 3746,
+      "sampleWords": [
+        "abbruchmannschaft",
+        "abbruchmannschaften",
+        "abfahrtsmannschaft",
+        "abfahrtsmannschaften",
+        "abiturmann"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "fass",
+      "meaning": "grasp/touch",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3742,
+      "sampleWords": [
+        "abendmahlsauffassung",
+        "abendmahlsauffassungen",
+        "abfallfass",
+        "abfallfasses",
+        "abfasse"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "fass",
+      "meaning": "grasp",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3742,
+      "sampleWords": [
+        "abendmahlsauffassung",
+        "abendmahlsauffassungen",
+        "abfallfass",
+        "abfallfasses",
+        "abfasse"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wein",
+      "meaning": "cry/wine",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3656,
+      "sampleWords": [
+        "abendmahlswein",
+        "abendmahlsweins",
+        "abfindungsbranntwein",
+        "alltagswein",
+        "alltagsweine"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "klein",
+      "meaning": "small",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 3635,
+      "sampleWords": [
+        "abfallzerkleinerungsmaschine",
+        "abfallzerkleinerungsmaschinen",
+        "agrarkleinstadt",
+        "allerkleinste",
+        "allerkleinstem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "prüf",
+      "meaning": "test/check",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3621,
+      "sampleWords": [
+        "abgangsprüfung",
+        "abgangsprüfungen",
+        "abgeprüft",
+        "abgeprüfte",
+        "abgeprüftem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wald",
+      "meaning": "forest",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 3541,
+      "sampleWords": [
+        "ackerwaldmeister",
+        "ackerwaldmeisters",
+        "adamswalde",
+        "adlerwald",
+        "adlerwaldes"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "frag",
+      "meaning": "ask",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 3491,
+      "sampleWords": [
+        "abendmahlfrage",
+        "abendmahlsfrage",
+        "abendmahlsfragen",
+        "abfindungsfragen",
+        "abfragbar"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "denk",
+      "meaning": "think",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3479,
+      "sampleWords": [
+        "abbasidenkalif",
+        "abbasidenkalifat",
+        "abbasidenkalifats",
+        "abbasidenkalifen",
+        "abbasidenkalifs"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "nacht",
+      "meaning": "night",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 3462,
+      "sampleWords": [
+        "abschiedsnacht",
+        "ackernachtnelke",
+        "ackernachtnelken",
+        "adventnacht",
+        "adventsnacht"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "kopf",
+      "meaning": "head",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 3461,
+      "sampleWords": [
+        "abbaukopf",
+        "abspielkopf",
+        "abspielkopfs",
+        "abtastkopf",
+        "abtastkopfes"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "krank",
+      "meaning": "sick",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 3450,
+      "sampleWords": [
+        "abhängigkeitserkrankung",
+        "abhängigkeitserkrankungen",
+        "abnutzungskrankheit",
+        "abnutzungskrankheiten",
+        "absturzerkrankung"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "dreh",
+      "meaning": "turn/twist",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3406,
+      "sampleWords": [
+        "abdrehe",
+        "abdreheisen",
+        "abdreheisens",
+        "abdrehen",
+        "abdrehend"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "zunge",
+      "meaning": "tongue",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 3310,
+      "sampleWords": [
+        "abdampfheizungen",
+        "abdominalverletzungen",
+        "abendsitzungen",
+        "abfallsatzungen",
+        "abflussschätzungen"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "tanz",
+      "meaning": "dance",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3292,
+      "sampleWords": [
+        "abgetanzt",
+        "absprungdistanz",
+        "absprungdistanzen",
+        "abtanze",
+        "abtanzen"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "fluss",
+      "meaning": "river",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 3275,
+      "sampleWords": [
+        "abfluss",
+        "abflussänderung",
+        "abflussänderungen",
+        "abflussanlage",
+        "abflussanlagen"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "lieb",
+      "meaning": "love/dear",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 3222,
+      "sampleWords": [
+        "abblieb",
+        "abbliebe",
+        "abblieben",
+        "abbliebst",
+        "abbliebt"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wend",
+      "meaning": "turn",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3199,
+      "sampleWords": [
+        "abbildungsnotwendigkeit",
+        "abgewendet",
+        "abgewendete",
+        "abgewendetem",
+        "abgewendeten"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "pass",
+      "meaning": "fit/watch",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 3162,
+      "sampleWords": [
+        "abgepasst",
+        "abgepasste",
+        "abgepasstem",
+        "abgepassten",
+        "abgepasster"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "frau",
+      "meaning": "woman",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 3019,
+      "sampleWords": [
+        "abdampfraum",
+        "abdampfraumes",
+        "abdampfraums",
+        "ablaufraum",
+        "ablaufraumes"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "volk",
+      "meaning": "people/folk",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 2950,
+      "sampleWords": [
+        "aboriginevolk",
+        "aboriginevolkes",
+        "adelvolk",
+        "adelvolkes",
+        "affenvolk"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "herz",
+      "meaning": "heart",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 2947,
+      "sampleWords": [
+        "affenherz",
+        "affenherzen",
+        "allerherzlichst",
+        "allerherzlichste",
+        "allerherzlichstem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "lieg",
+      "meaning": "lie",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2922,
+      "sampleWords": [
+        "aasfliege",
+        "aasfliegen",
+        "abfliege",
+        "abfliegen",
+        "abfliegend"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wirk",
+      "meaning": "work/effect",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2865,
+      "sampleWords": [
+        "abdichtwirkung",
+        "abdichtwirkungen",
+        "abduktionswirkung",
+        "abfangwirkung",
+        "ablenkungswirkung"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "heb",
+      "meaning": "lift",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2855,
+      "sampleWords": [
+        "abblendhebel",
+        "abblendhebeln",
+        "abblendhebels",
+        "abgabenerhebung",
+        "abgabenerhebungen"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "auge",
+      "meaning": "eye",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 2855,
+      "sampleWords": [
+        "abbaugebiet",
+        "abbaugebiete",
+        "abbaugebieten",
+        "abbaugebietes",
+        "abbaugebiets"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "sag",
+      "meaning": "say",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 2851,
+      "sampleWords": [
+        "abenteuersaga",
+        "abfertigungsagent",
+        "abgesagt",
+        "abgesagte",
+        "abgesagtem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "blut",
+      "meaning": "blood",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 2790,
+      "sampleWords": [
+        "abbruchblutung",
+        "abbruchblutungen",
+        "abdominalblutung",
+        "ablutsche",
+        "ablutschen"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "schwer",
+      "meaning": "heavy/difficult",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 2754,
+      "sampleWords": [
+        "abbauschwerpunkt",
+        "abbauschwerpunkte",
+        "abbauschwerpunkten",
+        "abbauschwerpunktes",
+        "abdominalbeschwerden"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "lach",
+      "meaning": "laugh",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2754,
+      "sampleWords": [
+        "abflache",
+        "abflachen",
+        "abflachend",
+        "abflachende",
+        "abflachendem"
+      ],
+      "suggestedCommonality": "common"
+    },
+    {
+      "root": "wachs",
+      "meaning": "grow",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2739,
+      "sampleWords": [
+        "abdruckwachs",
+        "abdruckwachses",
+        "abflusszuwachs",
+        "abflusszuwachses",
+        "absatzwachstum"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "zahn",
+      "meaning": "tooth",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 2728,
+      "sampleWords": [
+        "achtgabelzahnmoos",
+        "ackerhohlzahn",
+        "ackerzahntrost",
+        "adressenverzahnung",
+        "affenzahn"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "niere",
+      "meaning": "kidney",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 2653,
+      "sampleWords": [
+        "abonniere",
+        "abonnieren",
+        "abonnierend",
+        "abonnierende",
+        "abonnierendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "zeig",
+      "meaning": "show",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 2608,
+      "sampleWords": [
+        "abbrandanzeige",
+        "abfahrtsanzeige",
+        "abfahrtsanzeigen",
+        "ablaufanzeiger",
+        "ablaufanzeigern"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "merk",
+      "meaning": "notice",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2596,
+      "sampleWords": [
+        "abgrenzungsmerkmal",
+        "abgrenzungsmerkmale",
+        "abgrenzungsmerkmalen",
+        "abgrenzungsmerkmals",
+        "ablagevermerk"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "brauch",
+      "meaning": "need/use",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 2579,
+      "sampleWords": [
+        "abführmittelgebrauch",
+        "abführmittelmissbrauch",
+        "abgebraucht",
+        "abgebrauchte",
+        "abgebrauchtem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "sprech",
+      "meaning": "speak",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2472,
+      "sampleWords": [
+        "abendsprechstunde",
+        "abendsprechstunden",
+        "abhörlautsprecher",
+        "abhörlautsprechern",
+        "abhörlautsprechers"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "traum",
+      "meaning": "dream",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 2463,
+      "sampleWords": [
+        "abbauzeitraum",
+        "abbauzeitraumes",
+        "abbauzeitraums",
+        "abdominaltrauma",
+        "abdominaltraumas"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "brief",
+      "meaning": "letter",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 2461,
+      "sampleWords": [
+        "abdankungsbrief",
+        "abdankungsbriefe",
+        "abdankungsbriefen",
+        "abdankungsbriefes",
+        "abdankungsbriefs"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "breit",
+      "meaning": "wide/broad",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 2458,
+      "sampleWords": [
+        "absatzbreite",
+        "abtastbreite",
+        "abtastbreiten",
+        "akkommodationsbreite",
+        "ameisenausbreitung"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "treib",
+      "meaning": "drive/push",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2433,
+      "sampleWords": [
+        "abtreibe",
+        "abtreiben",
+        "abtreibend",
+        "abtreibende",
+        "abtreibendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "tief",
+      "meaning": "deep/low",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 2424,
+      "sampleWords": [
+        "abbildungstiefe",
+        "abdrucktiefe",
+        "abendtief",
+        "abendtiefs",
+        "abgrundtief"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "winn",
+      "meaning": "win/gain",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2328,
+      "sampleWords": [
+        "abgewinne",
+        "abgewinnen",
+        "abgewinnend",
+        "abgewinnende",
+        "abgewinnendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "steck",
+      "meaning": "stick",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2283,
+      "sampleWords": [
+        "abendbrotbesteck",
+        "abendbrotbestecke",
+        "abendbrotbestecken",
+        "abendbrotbestecks",
+        "abgeordnetensteckbrief"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "freund",
+      "meaning": "friend",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 2251,
+      "sampleWords": [
+        "aalfreund",
+        "aalfreunde",
+        "aalfreunden",
+        "aalfreundes",
+        "aalfreundin"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "haut",
+      "meaning": "skin",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 2233,
+      "sampleWords": [
+        "abgeschaut",
+        "abgeschaute",
+        "abgeschautem",
+        "abgeschauten",
+        "abgeschauter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "gut",
+      "meaning": "good",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 2229,
+      "sampleWords": [
+        "abfallgut",
+        "abgabengut",
+        "abgabengutes",
+        "abgasgutachten",
+        "abgasgutachtens"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "macht",
+      "meaning": "power",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 2226,
+      "sampleWords": [
+        "abgemacht",
+        "abgemachte",
+        "abgemachtem",
+        "abgemachten",
+        "abgemachter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "brech",
+      "meaning": "break",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 2213,
+      "sampleWords": [
+        "abbreche",
+        "abbrechen",
+        "abbrechend",
+        "abbrechende",
+        "abbrechendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "find",
+      "meaning": "find",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 2194,
+      "sampleWords": [
+        "abendempfindung",
+        "abfinde",
+        "abfinden",
+        "abfindens",
+        "abfindest"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "steh",
+      "meaning": "stand",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 2138,
+      "sampleWords": [
+        "abseitsstehe",
+        "abseitsstehen",
+        "abseitsstehend",
+        "abseitsstehende",
+        "abseitsstehendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "bein",
+      "meaning": "leg",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 2126,
+      "sampleWords": [
+        "abdominalbein",
+        "absprungbein",
+        "absprungbeine",
+        "absprungbeinen",
+        "absprungbeins"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "fremd",
+      "meaning": "foreign/strange",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 2094,
+      "sampleWords": [
+        "artfremd",
+        "artfremde",
+        "artfremdem",
+        "artfremden",
+        "artfremder"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schnell",
+      "meaning": "fast/quick",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 2046,
+      "sampleWords": [
+        "abfangschnellschlussventil",
+        "abfangschnellschlussventile",
+        "abfangschnellschlussventilen",
+        "abfangschnellschlussventils",
+        "aktionsschnelligkeit"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "wart",
+      "meaning": "wait",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 2018,
+      "sampleWords": [
+        "abgewartet",
+        "abgewartete",
+        "abgewartetem",
+        "abgewarteten",
+        "abgewarteter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "wahr",
+      "meaning": "true",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 1975,
+      "sampleWords": [
+        "abbruchwahrscheinlichkeit",
+        "abbruchwahrscheinlichkeiten",
+        "abhängigkeitsbewahrung",
+        "abhängigkeitsbewahrungen",
+        "absorptionswahrscheinlichkeit"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "flieg",
+      "meaning": "fly",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1969,
+      "sampleWords": [
+        "aasfliege",
+        "aasfliegen",
+        "abfliege",
+        "abfliegen",
+        "abfliegend"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schneid",
+      "meaning": "cut",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1904,
+      "sampleWords": [
+        "abschneide",
+        "abschneidedraht",
+        "abschneidedrahtes",
+        "abschneidefehler",
+        "abschneidefehlern"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "haar",
+      "meaning": "hair",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 1890,
+      "sampleWords": [
+        "absorptionshaare",
+        "absorptionshaaren",
+        "achselbehaarung",
+        "achselhaar",
+        "achselhaare"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "sieg",
+      "meaning": "win/victory",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1882,
+      "sampleWords": [
+        "abbruchsieg",
+        "abbruchsiege",
+        "abbruchsiegen",
+        "abbruchsieger",
+        "abbruchsieges"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "sonne",
+      "meaning": "sun",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 1875,
+      "sampleWords": [
+        "abendsonne",
+        "abendsonnen",
+        "abendsonnenschein",
+        "abendsonnenscheine",
+        "abendsonnenscheinen"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "zähl",
+      "meaning": "count",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1725,
+      "sampleWords": [
+        "abenteuererzählung",
+        "abenteuererzählungen",
+        "abgaszähler",
+        "abgaszählern",
+        "abgaszählers"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "gott",
+      "meaning": "god",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1716,
+      "sampleWords": [
+        "abendgottesdienst",
+        "abendgottesdienste",
+        "abendgottesdiensten",
+        "abendgottesdienstes",
+        "abendmahlgottesdienst"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "fühl",
+      "meaning": "feel",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 1697,
+      "sampleWords": [
+        "abenteuergefühl",
+        "abenteuergefühls",
+        "abfühle",
+        "abfühlen",
+        "abfühlend"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "hart",
+      "meaning": "hard",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 1691,
+      "sampleWords": [
+        "abbruchart",
+        "abbruchartefakt",
+        "abbruchartefakte",
+        "abbruchartefakten",
+        "abbruchartefaktes"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "fleisch",
+      "meaning": "flesh/meat",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 1607,
+      "sampleWords": [
+        "abfallfleisch",
+        "affenfleisch",
+        "affenfleisches",
+        "affenfleischs",
+        "amphibienfleisch"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "laut",
+      "meaning": "loud",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 1584,
+      "sampleWords": [
+        "abflaut",
+        "abflaute",
+        "abflauten",
+        "abflautest",
+        "abflautet"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "zeh",
+      "meaning": "toe",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 1583,
+      "sampleWords": [
+        "abgezehrt",
+        "abgezehrte",
+        "abgezehrtem",
+        "abgezehrten",
+        "abgezehrter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "blume",
+      "meaning": "flower",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1582,
+      "sampleWords": [
+        "aasblume",
+        "aasblumen",
+        "abakusblume",
+        "abakusblumen",
+        "abendblume"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schieb",
+      "meaning": "push",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1559,
+      "sampleWords": [
+        "abdeckschieber",
+        "abdeckschiebern",
+        "abdeckschiebers",
+        "abschiebbar",
+        "abschiebbare"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "jung",
+      "meaning": "young",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 1547,
+      "sampleWords": [
+        "adjungiert",
+        "adjungierte",
+        "adjungiertem",
+        "adjungierten",
+        "adjungierter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schaff",
+      "meaning": "create/manage",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 1536,
+      "sampleWords": [
+        "abgeschafft",
+        "abgeschaffte",
+        "abgeschafftem",
+        "abgeschafften",
+        "abgeschaffter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schenk",
+      "meaning": "gift/give",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1420,
+      "sampleWords": [
+        "abschiedsgeschenk",
+        "abschiedsgeschenke",
+        "abschiedsgeschenken",
+        "abschiedsgeschenks",
+        "achsschenkel"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "bring",
+      "meaning": "bring",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 1404,
+      "sampleWords": [
+        "abbringe",
+        "abbringen",
+        "abbringend",
+        "abbringende",
+        "abbringendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "drück",
+      "meaning": "press/push",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1404,
+      "sampleWords": [
+        "abdrücke",
+        "abdrücken",
+        "abdrückend",
+        "abdrückende",
+        "abdrückendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "back",
+      "meaning": "bake",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1386,
+      "sampleWords": [
+        "altbacken",
+        "altbackene",
+        "altbackenem",
+        "altbackenen",
+        "altbackener"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "tod",
+      "meaning": "death",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1385,
+      "sampleWords": [
+        "abtreibungstod",
+        "abtreibungstode",
+        "alterstod",
+        "alterstode",
+        "architekturautodidakt"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "dank",
+      "meaning": "thanks",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 1382,
+      "sampleWords": [
+        "abdanke",
+        "abdanken",
+        "abdankend",
+        "abdankende",
+        "abdankendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "pack",
+      "meaning": "pack/grab",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1378,
+      "sampleWords": [
+        "abgepackt",
+        "abgepackte",
+        "abgepacktem",
+        "abgepackten",
+        "abgepackter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "sammel",
+      "meaning": "collect",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1359,
+      "sampleWords": [
+        "abfallsammelbehälter",
+        "abfallsammelbehältern",
+        "abfallsammelbehälters",
+        "abfallsammelfläche",
+        "abfallsammelflächen"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "sterb",
+      "meaning": "die",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1359,
+      "sampleWords": [
+        "absterbe",
+        "absterbeerscheinungen",
+        "absterben",
+        "absterbend",
+        "absterbende"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "nerv",
+      "meaning": "nerve",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 1353,
+      "sampleWords": [
+        "abgenervt",
+        "abgenervte",
+        "abgenervtem",
+        "abgenervten",
+        "abgenervter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "mond",
+      "meaning": "moon",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1340,
+      "sampleWords": [
+        "antimondampf",
+        "antimondämpfe",
+        "antimondämpfen",
+        "antimondampfs",
+        "asteroidenmond"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "greif",
+      "meaning": "grab",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1336,
+      "sampleWords": [
+        "abgreifbar",
+        "abgreifbare",
+        "abgreifbarem",
+        "abgreifbaren",
+        "abgreifbarer"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "koch",
+      "meaning": "cook",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1335,
+      "sampleWords": [
+        "abgekocht",
+        "abgekochte",
+        "abgekochtem",
+        "abgekochten",
+        "abgekochter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "meer",
+      "meaning": "sea",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1331,
+      "sampleWords": [
+        "abnahmeerklärung",
+        "abnahmeerklärungen",
+        "achtermeer",
+        "adriameer",
+        "adriameeres"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "woche",
+      "meaning": "week",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1324,
+      "sampleWords": [
+        "ablasswoche",
+        "abrüstungswoche",
+        "abrüstungswochen",
+        "abschiedswochenende",
+        "abschiedswochenenden"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "gesund",
+      "meaning": "healthy",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 1320,
+      "sampleWords": [
+        "arbeitsgesundheit",
+        "basisgesundheitsdienst",
+        "basisgesundheitsdienste",
+        "basisgesundheitsdiensten",
+        "basisgesundheitsdienstes"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "weich",
+      "meaning": "soft",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 1313,
+      "sampleWords": [
+        "abweiche",
+        "abweichen",
+        "abweichend",
+        "abweichende",
+        "abweichendem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "öffn",
+      "meaning": "open",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 1289,
+      "sampleWords": [
+        "abflussöffnung",
+        "abflussöffnungen",
+        "abgasaustrittsöffnung",
+        "abgasaustrittsöffnungen",
+        "abgasöffnung"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "ruh",
+      "meaning": "rest",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1284,
+      "sampleWords": [
+        "abendruhe",
+        "akkommodationsruhelage",
+        "altersruhegeld",
+        "altersruhegelder",
+        "altersruhegeldern"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schwimm",
+      "meaning": "swim",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1251,
+      "sampleWords": [
+        "alsterschwimmhalle",
+        "alsterschwimmhallen",
+        "anfängerschwimmkurse",
+        "anfängerschwimmkursen",
+        "ärmelkanalschwimmer"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "monat",
+      "meaning": "month",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1237,
+      "sampleWords": [
+        "ablaufmonat",
+        "ablaufmonate",
+        "ablaufmonaten",
+        "ablaufmonats",
+        "abrechnungsmonat"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "himmel",
+      "meaning": "sky/heaven",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 1231,
+      "sampleWords": [
+        "abendhimmel",
+        "abendhimmeln",
+        "abendhimmels",
+        "amtsschimmel",
+        "amtsschimmeln"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "sing",
+      "meaning": "sing",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1215,
+      "sampleWords": [
+        "abrechnungsingenieur",
+        "abrechnungsingenieure",
+        "abrechnungsingenieuren",
+        "abrechnungsingenieurin",
+        "abrechnungsingenieurinnen"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "muskel",
+      "meaning": "muscle",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 1206,
+      "sampleWords": [
+        "abduktionsmuskel",
+        "abduktionsmuskeln",
+        "abduktionsmuskels",
+        "afterschließmuskel",
+        "afterschließmuskeln"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "glück",
+      "meaning": "luck",
+      "category": "noun",
+      "currentCommonality": "high",
+      "matchCount": 1190,
+      "sampleWords": [
+        "aktienglückstreffer",
+        "aktienglückstreffern",
+        "aktienglückstreffers",
+        "allerglücklichste",
+        "allerglücklichstem"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schlecht",
+      "meaning": "bad",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 1179,
+      "sampleWords": [
+        "achämenidengeschlecht",
+        "achämenidengeschlechtes",
+        "achämenidengeschlechts",
+        "adelsgeschlecht",
+        "adelsgeschlechter"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "streit",
+      "meaning": "argue/fight",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1179,
+      "sampleWords": [
+        "abendmahlsstreit",
+        "abgrenzungsstreit",
+        "abgrenzungsstreitigkeit",
+        "abgrenzungsstreitigkeiten",
+        "abgrenzungsstreits"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "trocken",
+      "meaning": "dry",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 1172,
+      "sampleWords": [
+        "abtrockentuch",
+        "abtrockentücher",
+        "abtrockentüchern",
+        "abtrockentuchs",
+        "biotrockenmasse"
+      ],
+      "suggestedCommonality": "uncommon"
+    },
+    {
+      "root": "schlaf",
+      "meaning": "sleep",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1156,
+      "sampleWords": [
+        "abgeschlafft",
+        "abgeschlaffte",
+        "abgeschlafftem",
+        "abgeschlafften",
+        "abgeschlaffter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "schlaf",
+      "meaning": "sleep",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 1156,
+      "sampleWords": [
+        "abgeschlafft",
+        "abgeschlaffte",
+        "abgeschlafftem",
+        "abgeschlafften",
+        "abgeschlaffter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "hals",
+      "meaning": "neck/throat",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 1147,
+      "sampleWords": [
+        "ahornhals",
+        "ahornhalses",
+        "ankerhals",
+        "ankerhalses",
+        "aufgehalst"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "werf",
+      "meaning": "throw",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1137,
+      "sampleWords": [
+        "abblendscheinwerfer",
+        "abblendscheinwerfern",
+        "abblendscheinwerfers",
+        "abwerfbar",
+        "abwerfbare"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "kämpf",
+      "meaning": "fight",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1128,
+      "sampleWords": [
+        "abgekämpft",
+        "abgekämpfte",
+        "abgekämpftem",
+        "abgekämpften",
+        "abgekämpfter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "leicht",
+      "meaning": "light/easy",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 1124,
+      "sampleWords": [
+        "abgleicht",
+        "angleicht",
+        "anschleicht",
+        "arbeitserleichternd",
+        "arbeitserleichternde"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "mund",
+      "meaning": "mouth",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 1108,
+      "sampleWords": [
+        "alltagsmundart",
+        "altersmundart",
+        "altersmundarten",
+        "amtsvormund",
+        "amtsvormunde"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "finger",
+      "meaning": "finger",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 1106,
+      "sampleWords": [
+        "abfingere",
+        "abfingern",
+        "abfingernd",
+        "abfingernde",
+        "abfingerndem"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "brust",
+      "meaning": "chest/breast",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 1099,
+      "sampleWords": [
+        "armbrust",
+        "armbrustbolzen",
+        "armbrustbolzens",
+        "armbruster",
+        "armbrustfeuer"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "glaub",
+      "meaning": "believe",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 1060,
+      "sampleWords": [
+        "aberglaube",
+        "aberglauben",
+        "aberglaubens",
+        "afterglaube",
+        "ahnenglaube"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "atm",
+      "meaning": "breathe",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 1041,
+      "sampleWords": [
+        "abdominalatmung",
+        "abgeatmet",
+        "ammoniakgasatmosphäre",
+        "ammoniakgasatmosphären",
+        "arbeitsatmosphäre"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "bauch",
+      "meaning": "belly",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 1027,
+      "sampleWords": [
+        "aufbauchor",
+        "aufbauchöre",
+        "aufbauchören",
+        "aufbauchores",
+        "aufbauchors"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "wunder",
+      "meaning": "wonder",
+      "category": "noun",
+      "currentCommonality": "medium",
+      "matchCount": 1016,
+      "sampleWords": [
+        "adlerwunder",
+        "adlerwundern",
+        "adlerwunders",
+        "autowunder",
+        "autowundern"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "sauer",
+      "meaning": "sour",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 1008,
+      "sampleWords": [
+        "ackersauerklee",
+        "ackersauerklees",
+        "aktivsauerstoff",
+        "aktivsauerstoffe",
+        "aktivsauerstoffen"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "knochen",
+      "meaning": "bone",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 995,
+      "sampleWords": [
+        "alveolarknochen",
+        "alveolarknochens",
+        "armknochen",
+        "armknochens",
+        "augenhöhlenknochen"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "spring",
+      "meaning": "jump",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 976,
+      "sampleWords": [
+        "abschlussspringen",
+        "abschlussspringens",
+        "abspringe",
+        "abspringen",
+        "abspringend"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "hell",
+      "meaning": "bright/light",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 970,
+      "sampleWords": [
+        "absoluthelligkeit",
+        "ackerhellerkraut",
+        "allgemeinhelligkeit",
+        "allgemeinhelligkeiten",
+        "altarschelle"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "antwort",
+      "meaning": "answer",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 957,
+      "sampleWords": [
+        "alleinverantwortlich",
+        "alleinverantwortliche",
+        "alleinverantwortlichem",
+        "alleinverantwortlichen",
+        "alleinverantwortlicher"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "trink",
+      "meaning": "drink",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 925,
+      "sampleWords": [
+        "alkoholtrinken",
+        "alkoholtrinkens",
+        "antrinke",
+        "antrinken",
+        "antrinkend"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "leer",
+      "meaning": "empty",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 916,
+      "sampleWords": [
+        "adressenleerstelle",
+        "adressenleerstellen",
+        "aktienleerverkauf",
+        "aktienleerverkaufes",
+        "aschenentleerung"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "schön",
+      "meaning": "beautiful",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 906,
+      "sampleWords": [
+        "allerschönste",
+        "allerschönstem",
+        "allerschönsten",
+        "allerschönster",
+        "allerschönstes"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "nase",
+      "meaning": "nose",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 894,
+      "sampleWords": [
+        "adenylatkinase",
+        "adenylatkinasen",
+        "adlernase",
+        "adlernasen",
+        "aldehyddehydrogenase"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "kalt",
+      "meaning": "cold",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 877,
+      "sampleWords": [
+        "apfelsinenkaltschale",
+        "apfelsinenkaltschalen",
+        "arschkalt",
+        "arschkalte",
+        "arschkaltem"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "erklär",
+      "meaning": "explain",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 868,
+      "sampleWords": [
+        "abdankungserklärung",
+        "abdankungserklärungen",
+        "abendmahlsgemeinschaftserklärung",
+        "abendmahlsgemeinschaftserklärungen",
+        "abfindungserklärung"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "leber",
+      "meaning": "liver",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 781,
+      "sampleWords": [
+        "adressaufkleber",
+        "adressaufklebern",
+        "adressaufklebers",
+        "adressenaufkleber",
+        "adressenaufklebern"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "ordne",
+      "meaning": "order/arrange",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 769,
+      "sampleWords": [
+        "abgeordnet",
+        "abgeordnete",
+        "abgeordnetem",
+        "abgeordneten",
+        "abgeordnetenamt"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "warm",
+      "meaning": "warm",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 763,
+      "sampleWords": [
+        "albatrosschwarm",
+        "albatrosschwarms",
+        "alpenwarmbad",
+        "alpenwarmbades",
+        "ameisenschwarm"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "träum",
+      "meaning": "dream",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 728,
+      "sampleWords": [
+        "abbauzeiträume",
+        "abbauzeiträumen",
+        "abenteuerträume",
+        "abenteuerträumen",
+        "abnahmezeiträume"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "nagel",
+      "meaning": "nail",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 724,
+      "sampleWords": [
+        "achsennagel",
+        "achsennagels",
+        "achsnagel",
+        "achsnagels",
+        "ackernagel"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "still",
+      "meaning": "quiet/still",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 720,
+      "sampleWords": [
+        "abdestilliere",
+        "abdestillieren",
+        "abdestillierend",
+        "abdestillierende",
+        "abdestillierendem"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "stark",
+      "meaning": "strong",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 670,
+      "sampleWords": [
+        "abwehrstark",
+        "abwehrstarke",
+        "abwehrstarkem",
+        "abwehrstarken",
+        "abwehrstarker"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "stirn",
+      "meaning": "forehead",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 590,
+      "sampleWords": [
+        "bestirnt",
+        "bestirnte",
+        "bestirntem",
+        "bestirnten",
+        "bestirnter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "riech",
+      "meaning": "smell",
+      "category": "verb",
+      "currentCommonality": "low",
+      "matchCount": 584,
+      "sampleWords": [
+        "altgriechenland",
+        "altgriechenlands",
+        "altgriechisch",
+        "altgriechische",
+        "altgriechischem"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "magen",
+      "meaning": "stomach",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 543,
+      "sampleWords": [
+        "atomagentur",
+        "atomagenturen",
+        "blamagen",
+        "blättermagen",
+        "dormagen"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "dunkel",
+      "meaning": "dark",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 531,
+      "sampleWords": [
+        "abdunkelbar",
+        "abdunkelbare",
+        "abdunkelbarem",
+        "abdunkelbaren",
+        "abdunkelbarer"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "knie",
+      "meaning": "knee",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 508,
+      "sampleWords": [
+        "atemknie",
+        "atemknien",
+        "bäckerknie",
+        "bäckerknies",
+        "balkenknie"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "wange",
+      "meaning": "cheek",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 493,
+      "sampleWords": [
+        "abnahmezwanges",
+        "abonnementszwanges",
+        "abschlusszwanges",
+        "abzählzwanges",
+        "anbauzwanges"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "wünsch",
+      "meaning": "wish",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 475,
+      "sampleWords": [
+        "abfragewünsche",
+        "abfragewünschen",
+        "abgrenzungswünsche",
+        "abgrenzungswünschen",
+        "absicherungswünsche"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "bleib",
+      "meaning": "stay",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 473,
+      "sampleWords": [
+        "abbleibe",
+        "abbleiben",
+        "abbleibens",
+        "abbleibst",
+        "abbleibt"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "schulter",
+      "meaning": "shoulder",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 466,
+      "sampleWords": [
+        "abgeschulter",
+        "anschlagsschulter",
+        "anschlagsschultern",
+        "ausgeschulter",
+        "blattschulter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "lippe",
+      "meaning": "lip",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 463,
+      "sampleWords": [
+        "adlerklippe",
+        "adlerklippen",
+        "anbaulippe",
+        "andenklippenvogel",
+        "andenklippenvögel"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "gehirn",
+      "meaning": "brain",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 425,
+      "sampleWords": [
+        "affengehirn",
+        "affengehirne",
+        "affengehirnen",
+        "ameisengehirn",
+        "ameisengehirne"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "beginn",
+      "meaning": "begin",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 378,
+      "sampleWords": [
+        "absatzbeginn",
+        "absatzbeginns",
+        "abschnittsbeginn",
+        "abschnittsbeginns",
+        "abstimmungsbeginn"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "hoff",
+      "meaning": "hope",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 369,
+      "sampleWords": [
+        "adamshoffnung",
+        "auferstehungshoffnung",
+        "auferstehungshoffnungen",
+        "aufstiegshoffnung",
+        "aufstiegshoffnungen"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "nass",
+      "meaning": "wet",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 355,
+      "sampleWords": [
+        "ananassaft",
+        "ananassalbei",
+        "ananassalbeis",
+        "ananassauce",
+        "ananassaucen"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "wieg",
+      "meaning": "weigh",
+      "category": "verb",
+      "currentCommonality": "low",
+      "matchCount": 352,
+      "sampleWords": [
+        "abgewiegelt",
+        "abwiege",
+        "abwiegele",
+        "abwiegeln",
+        "abwiegelnd"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "knüpf",
+      "meaning": "tie/knot",
+      "category": "verb",
+      "currentCommonality": "low",
+      "matchCount": 324,
+      "sampleWords": [
+        "aneinandergeknüpft",
+        "aneinandergeknüpfte",
+        "aneinandergeknüpftem",
+        "aneinandergeknüpften",
+        "aneinandergeknüpfter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "scharf",
+      "meaning": "sharp/spicy",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 286,
+      "sampleWords": [
+        "extrascharf",
+        "extrascharfe",
+        "extrascharfem",
+        "extrascharfen",
+        "extrascharfer"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "falsch",
+      "meaning": "wrong/false",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 258,
+      "sampleWords": [
+        "falsch",
+        "falschabrechnung",
+        "falschadressierung",
+        "falschadressierungen",
+        "falschakzeptanzrate"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "daumen",
+      "meaning": "thumb",
+      "category": "body",
+      "currentCommonality": "medium",
+      "matchCount": 255,
+      "sampleWords": [
+        "chefdaumen",
+        "chefdaumens",
+        "daumen",
+        "daumenabdruck",
+        "daumenabdrücke"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "froh",
+      "meaning": "happy/glad",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 224,
+      "sampleWords": [
+        "abdampfrohr",
+        "abdampfrohre",
+        "abdampfrohren",
+        "abdampfrohrs",
+        "ablaufrohr"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "spür",
+      "meaning": "sense/feel",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 220,
+      "sampleWords": [
+        "aufgespürt",
+        "aufgespürte",
+        "aufgespürtem",
+        "aufgespürten",
+        "aufgespürter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "bitter",
+      "meaning": "bitter",
+      "category": "adjective",
+      "currentCommonality": "low",
+      "matchCount": 208,
+      "sampleWords": [
+        "angosturabitter",
+        "bitter",
+        "bitterarm",
+        "bitterarme",
+        "bitterarmem"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "kinn",
+      "meaning": "chin",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 174,
+      "sampleWords": [
+        "altkatholikinnen",
+        "aztekinnen",
+        "blaukinnelfe",
+        "blockinnenraum",
+        "blockinnenraumes"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "blüh",
+      "meaning": "bloom",
+      "category": "verb",
+      "currentCommonality": "low",
+      "matchCount": 170,
+      "sampleWords": [
+        "abblühe",
+        "abblühen",
+        "abblühend",
+        "abblühende",
+        "abblühendem"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "müde",
+      "meaning": "tired",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 127,
+      "sampleWords": [
+        "altersmüde",
+        "altersmüdem",
+        "altersmüden",
+        "altersmüder",
+        "altersmüdes"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "schmeck",
+      "meaning": "taste",
+      "category": "verb",
+      "currentCommonality": "low",
+      "matchCount": 120,
+      "sampleWords": [
+        "abgeschmeckt",
+        "abgeschmeckte",
+        "abgeschmecktem",
+        "abgeschmeckten",
+        "abgeschmeckter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "ferse",
+      "meaning": "heel",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 98,
+      "sampleWords": [
+        "achillesferse",
+        "achillesfersen",
+        "blumenlieferservice",
+        "blumenlieferservices",
+        "ferse"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "welk",
+      "meaning": "wilt",
+      "category": "verb",
+      "currentCommonality": "low",
+      "matchCount": 87,
+      "sampleWords": [
+        "dahingewelkt",
+        "dahingewelkte",
+        "dahingewelktem",
+        "dahingewelkten",
+        "dahingewelkter"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "böse",
+      "meaning": "angry/evil",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 56,
+      "sampleWords": [
+        "bitterböse",
+        "bitterbösem",
+        "bitterbösen",
+        "bitterböser",
+        "bitterböses"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "ellbogen",
+      "meaning": "elbow",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 44,
+      "sampleWords": [
+        "ellbogen",
+        "ellbogencheck",
+        "ellbogendysplasie",
+        "ellbogenfreiheit",
+        "ellbogenfreiheiten"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "hüfte",
+      "meaning": "hip",
+      "category": "body",
+      "currentCommonality": "low",
+      "matchCount": 36,
+      "sampleWords": [
+        "damenhüfte",
+        "damenhüften",
+        "frauenhüfte",
+        "frauenhüften",
+        "hängehüfte"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "traurig",
+      "meaning": "sad",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 30,
+      "sampleWords": [
+        "tieftraurig",
+        "tieftraurige",
+        "tieftraurigem",
+        "tieftraurigen",
+        "tieftrauriger"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "fuss",
+      "meaning": "foot",
+      "category": "body",
+      "currentCommonality": "high",
+      "matchCount": 29,
+      "sampleWords": [
+        "fussel",
+        "fusselbürste",
+        "fusselbürsten",
+        "fussele",
+        "fusselfrei"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "gross",
+      "meaning": "big/great",
+      "category": "adjective",
+      "currentCommonality": "high",
+      "matchCount": 14,
+      "sampleWords": [
+        "buchgrossist",
+        "buchgrossisten",
+        "grossist",
+        "grossisten",
+        "grossistenpreis"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "heiss",
+      "meaning": "hot",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 2,
+      "sampleWords": [
+        "hocheisspitze",
+        "hocheisspitzen"
+      ],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "süss",
+      "meaning": "sweet",
+      "category": "adjective",
+      "currentCommonality": "medium",
+      "matchCount": 0,
+      "sampleWords": [],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "stoss",
+      "meaning": "push/bump",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 0,
+      "sampleWords": [],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "schliess",
+      "meaning": "close/lock",
+      "category": "verb",
+      "currentCommonality": "high",
+      "matchCount": 0,
+      "sampleWords": [],
+      "suggestedCommonality": "rare"
+    },
+    {
+      "root": "bere it",
+      "meaning": "prepare",
+      "category": "verb",
+      "currentCommonality": "medium",
+      "matchCount": 0,
+      "sampleWords": [],
+      "suggestedCommonality": "rare"
+    }
+  ]
+}

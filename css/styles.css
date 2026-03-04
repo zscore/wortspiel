@@ -827,6 +827,14 @@ body {
   margin-top: 1rem;
 }
 
+.final-definition,
+.reward-definition {
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
 .best-possible-section {
   margin-top: 1.5rem;
   padding-top: 1rem;

@@ -851,15 +851,23 @@ class GameUI {
 
     // Build particles used display
     const particlesUsed = document.getElementById('particles-used');
-    if (summary.bestWord && particlesUsed) {
-      const bestGuess = summary.guessHistory.find(g => g.word === summary.bestWord);
-      if (bestGuess && bestGuess.particlesUsed) {
-        particlesUsed.innerHTML = bestGuess.particlesUsed
-          .map(p => `<span class="mini-particle ${p.type}">${p.particle}</span>`)
-          .join(' + ');
-      }
-    } else {
+    const finalDefinition = document.getElementById('final-definition');
+    const bestGuess = summary.bestWord ? summary.guessHistory.find(g => g.word === summary.bestWord) : null;
+
+    if (bestGuess && bestGuess.particlesUsed && particlesUsed) {
+      particlesUsed.innerHTML = bestGuess.particlesUsed
+        .map(p => `<span class="mini-particle ${p.type}">${p.particle}</span>`)
+        .join(' + ');
+    } else if (particlesUsed) {
       particlesUsed.innerHTML = '';
+    }
+
+    // Show definition if available
+    if (bestGuess && bestGuess.definition && finalDefinition) {
+      const defs = bestGuess.definition.definitions || [bestGuess.definition];
+      finalDefinition.textContent = defs.slice(0, 2).join('; ');
+    } else if (finalDefinition) {
+      finalDefinition.textContent = '';
     }
 
     // Show computing state for longest possible word
@@ -892,6 +900,16 @@ class GameUI {
     // Show round summary
     document.getElementById('reward-best-word').textContent = summary.bestWord || 'None';
     document.getElementById('reward-score').textContent = summary.bestScore;
+
+    // Show definition if available
+    const rewardDefinition = document.getElementById('reward-definition');
+    const bestGuess = summary.bestWord ? summary.guessHistory.find(g => g.word === summary.bestWord) : null;
+    if (bestGuess && bestGuess.definition && rewardDefinition) {
+      const defs = bestGuess.definition.definitions || [bestGuess.definition];
+      rewardDefinition.textContent = defs.slice(0, 2).join('; ');
+    } else if (rewardDefinition) {
+      rewardDefinition.textContent = '';
+    }
 
     // Render particle rewards
     const particleContainer = document.getElementById('reward-particles');
