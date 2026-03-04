@@ -600,6 +600,49 @@ body {
   color: #b45309;
 }
 
+/* Definition Display */
+.definition-display {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 2px solid var(--color-success);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.definition-display.hidden {
+  display: none;
+}
+
+.definition-word {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-success);
+  margin-bottom: 0.25rem;
+}
+
+.definition-text {
+  font-size: 1rem;
+  color: var(--color-text);
+  font-style: italic;
+}
+
+@keyframes slideInDefinition {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.definition-display.show {
+  animation: slideInDefinition 0.3s ease-out;
+}
+
 /* Shake animation */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
@@ -926,6 +969,37 @@ body {
   display: block;
   font-size: 0.875rem;
   color: var(--color-text-muted);
+}
+
+.seed-input-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.seed-input-section label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.seed-input-section input {
+  width: 100%;
+  max-width: 200px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.seed-input-section input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
 }
 
 /* Roguelike Status Panel */

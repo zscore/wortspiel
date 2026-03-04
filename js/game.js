@@ -11,7 +11,8 @@ class GameEngine {
   async initialize() {
     await Promise.all([
       dictionary.load((msg) => this.onLoadProgress?.(msg)),
-      particleManager.load()
+      particleManager.load(),
+      definitionManager.load((msg) => this.onLoadProgress?.(msg))
     ]);
   }
 
@@ -106,7 +107,8 @@ class GameEngine {
       particlesUsed: particleCheck.particlesUsed,
       meetsLengthRequirement,
       score: 0,
-      timestamp: Date.now()
+      timestamp: Date.now(),
+      definition: isValidWord ? definitionManager.getDefinition(normalizedWord) : null
     };
 
     // Calculate score if valid
@@ -429,10 +431,10 @@ class GameEngine {
     return this.currentRound && this.currentRound.guesses.length >= this.maxGuesses;
   }
 
-  setRoguelikeMode(enabled) {
+  setRoguelikeMode(enabled, seed = null) {
     this.roguelikeMode = enabled;
     if (enabled) {
-      roguelikeState.startRun();
+      roguelikeState.startRun(seed);
     }
   }
 }

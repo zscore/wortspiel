@@ -108,7 +108,11 @@ class GameUI {
     });
 
     document.getElementById('roguelike-mode-btn').addEventListener('click', () => {
-      game.setRoguelikeMode(true);
+      const seedInput = document.getElementById('seed-input');
+      const seedValue = seedInput.value.trim();
+      const seed = seedValue ? parseInt(seedValue, 10) : null;
+      seedInput.value = '';
+      game.setRoguelikeMode(true, seed);
       this.startGame();
     });
 
@@ -269,6 +273,7 @@ class GameUI {
       document.getElementById('roguelike-round').textContent = roguelikeState.currentRound;
       document.getElementById('min-length-req').textContent = roguelikeState.getMinWordLength();
       document.getElementById('roguelike-total-score').textContent = roguelikeState.totalScore;
+      document.getElementById('roguelike-seed').textContent = roguelikeState.runSeed;
 
       this.renderUsedWords();
     } else {
@@ -669,6 +674,10 @@ class GameUI {
           this.celebrateBestWord();
         }
       }
+      // Show definition if available
+      if (result.guess.definition) {
+        this.showDefinition(result.guess.word, result.guess.definition);
+      }
       // Update used words display in roguelike mode
       if (game.roguelikeMode) {
         this.renderUsedWords();
@@ -795,6 +804,37 @@ class GameUI {
     }, 2000);
   }
 
+  showDefinition(word, definition) {
+    const display = document.getElementById('definition-display');
+    if (!display) return;
+
+    const wordEl = display.querySelector('.definition-word');
+    const textEl = display.querySelector('.definition-text');
+
+    wordEl.textContent = word;
+
+    // Format definition(s)
+    const defs = definition.definitions || [definition];
+    textEl.textContent = defs.slice(0, 2).join('; ');
+
+    display.classList.remove('hidden');
+    display.classList.add('show');
+
+    // Auto-hide after 4 seconds
+    setTimeout(() => {
+      display.classList.add('hidden');
+      display.classList.remove('show');
+    }, 4000);
+  }
+
+  hideDefinition() {
+    const display = document.getElementById('definition-display');
+    if (display) {
+      display.classList.add('hidden');
+      display.classList.remove('show');
+    }
+  }
+
   celebrateBestWord() {
     const bestDisplay = document.querySelector('.best-word-display');
     if (bestDisplay) {
@@ -870,8 +910,19 @@ class GameUI {
     // Render ending rewards if available
     const endingsSection = document.getElementById('reward-endings-section');
     const endingsContainer = document.getElementById('reward-endings');
+    const hasEndings = this.pendingRewards.endings && this.pendingRewards.endings.length > 0;
 
-    if (this.pendingRewards.endings && this.pendingRewards.endings.length > 0) {
+    // Update instruction text based on whether endings are available
+    const mainInstruction = modal.querySelector('.reward-instruction');
+    const endingInstruction = endingsSection.querySelector('.reward-instruction');
+    if (hasEndings) {
+      mainInstruction.textContent = 'Pick a particle AND a helper ending:';
+      endingInstruction.textContent = 'Also pick a helper ending:';
+    } else {
+      mainInstruction.textContent = 'Choose a reward to add to your toolkit:';
+    }
+
+    if (hasEndings) {
       endingsSection.classList.remove('hidden');
       endingsContainer.innerHTML = '';
 

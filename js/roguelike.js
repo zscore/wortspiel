@@ -172,14 +172,14 @@ class RoguelikeState {
     const allParticles = particleManager.getAllParticles();
     let available = allParticles.filter(p => !ownedSet.has(p.particle));
 
-    // Weighted particle selection: 10% prefix, 10% suffix, 80% root
+    // Weighted particle selection: 20% prefix, 20% suffix, 60% root
     const particleRewards = [];
     for (let i = 0; i < 3; i++) {
       const roll = Math.random();
       let targetType;
-      if (roll < 0.1) {
+      if (roll < 0.2) {
         targetType = 'prefix';
-      } else if (roll < 0.2) {
+      } else if (roll < 0.4) {
         targetType = 'suffix';
       } else {
         targetType = 'root';
