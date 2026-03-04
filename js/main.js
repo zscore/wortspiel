@@ -28,8 +28,16 @@ class GameUI {
       game.onLoadProgress = (msg) => this.updateLoadingStatus(msg);
       await game.initialize();
 
+      this.updateLoadingStatus('Starting game...');
+
       // Start first round
-      this.startNewRound();
+      try {
+        this.startNewRound();
+      } catch (roundError) {
+        console.error('Failed to start round:', roundError);
+      }
+
+      // Switch to game screen (even if startNewRound had issues)
       this.showScreen('game');
 
     } catch (error) {
@@ -250,19 +258,27 @@ class GameUI {
       return;
     }
 
-    // Highlight particles in the word
-    let html = word;
+    // Display the word as plain text (no HTML injection issues)
+    this.wordPreview.textContent = word;
+
+    // Show detected particles below the preview
     const particles = game.getAvailableParticles();
+    const detected = particles.filter(p =>
+      word.toLowerCase().includes(p.particle.toLowerCase())
+    );
 
-    // Sort by length descending to match longer particles first
-    const sortedParticles = [...particles].sort((a, b) => b.particle.length - a.particle.length);
-
-    for (const p of sortedParticles) {
-      const regex = new RegExp(`(${this.escapeRegex(p.particle)})`, 'gi');
-      html = html.replace(regex, `<span class="highlight-${p.type}">$1</span>`);
+    if (detected.length > 0) {
+      const detectedHtml = detected.map(p =>
+        `<span class="mini-particle ${p.type}">${p.particle}</span>`
+      ).join(' ');
+      this.wordPreview.innerHTML = `<span class="preview-word">${this.escapeHtml(word)}</span><div class="detected-particles">${detectedHtml}</div>`;
     }
+  }
 
-    this.wordPreview.innerHTML = html;
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
   }
 
   escapeRegex(string) {
@@ -399,9 +415,28 @@ class GameUI {
           .map(p => `<span class="mini-particle ${p.type}">${p.particle}</span>`)
           .join(' + ');
       }
+    } else {
+      particlesUsed.innerHTML = '';
     }
 
+    // Show computing state for longest possible word
+    const bestPossibleWord = document.getElementById('best-possible-word');
+    const computingText = document.getElementById('best-possible-computing');
+    bestPossibleWord.textContent = '';
+    computingText.style.display = 'block';
+
     document.getElementById('results-modal').classList.remove('hidden');
+
+    // Compute longest possible word asynchronously (can be slow)
+    setTimeout(() => {
+      const longestWord = game.findLongestPossibleWord();
+      computingText.style.display = 'none';
+      if (longestWord) {
+        bestPossibleWord.textContent = longestWord;
+      } else {
+        bestPossibleWord.textContent = 'None found';
+      }
+    }, 100);
   }
 
   hideModal() {
@@ -409,10 +444,17 @@ class GameUI {
   }
 
   showScreen(screenName) {
+    // Hide all screens
     document.querySelectorAll('.screen').forEach(screen => {
       screen.classList.add('hidden');
+      screen.style.display = 'none';
     });
-    document.getElementById(`${screenName}-screen`).classList.remove('hidden');
+    // Show target screen
+    const target = document.getElementById(`${screenName}-screen`);
+    if (target) {
+      target.classList.remove('hidden');
+      target.style.display = '';
+    }
   }
 
   updateLoadingStatus(message) {

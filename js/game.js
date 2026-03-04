@@ -165,6 +165,73 @@ class GameEngine {
     };
   }
 
+  // Find the longest possible word using the current particles
+  findLongestPossibleWord() {
+    if (!this.currentRound || !dictionary.loaded) return null;
+
+    const particles = this.getAvailableParticles();
+    let longestWord = null;
+    let longestLength = 0;
+
+    // Search through dictionary for words containing our particles
+    for (const word of dictionary.words) {
+      // Skip very short or very long words for performance
+      if (word.length < 4 || word.length > 25) continue;
+
+      // Check if this word uses our particles
+      const particleCheck = this.validateParticleUsageForWord(word, particles);
+
+      if (particleCheck.valid && word.length > longestLength) {
+        longestWord = word;
+        longestLength = word.length;
+      }
+    }
+
+    return longestWord;
+  }
+
+  // Validate particle usage for any word (not just current round)
+  validateParticleUsageForWord(word, particles) {
+    const prefixes = particles.filter(p => p.type === 'prefix');
+    const suffixes = particles.filter(p => p.type === 'suffix');
+    const roots = particles.filter(p => p.type === 'root');
+
+    const usedParticles = [];
+    let remaining = word;
+
+    // Try prefixes first
+    for (const prefix of prefixes) {
+      if (remaining.startsWith(prefix.particle)) {
+        usedParticles.push(prefix);
+        remaining = remaining.slice(prefix.particle.length);
+        break;
+      }
+    }
+
+    // Try suffixes
+    for (const suffix of suffixes) {
+      if (remaining.endsWith(suffix.particle)) {
+        usedParticles.push(suffix);
+        remaining = remaining.slice(0, -suffix.particle.length);
+        break;
+      }
+    }
+
+    // Check for roots
+    let hasRoot = false;
+    for (const root of roots) {
+      if (word.includes(root.particle)) {
+        usedParticles.push(root);
+        hasRoot = true;
+      }
+    }
+
+    return {
+      valid: usedParticles.length >= 2 || hasRoot,
+      particlesUsed: usedParticles
+    };
+  }
+
   get guessesRemaining() {
     if (!this.currentRound) return 0;
     return this.maxGuesses - this.currentRound.guesses.length;
