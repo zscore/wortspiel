@@ -11,7 +11,20 @@ class ParticleManager {
 
     try {
       const response = await fetch('data/particles.json');
-      this.data = await response.json();
+      const rawData = await response.json();
+
+      // Combine all root categories into a single roots array
+      this.data = {
+        prefixes: rawData.prefixes,
+        suffixes: rawData.suffixes,
+        roots: [
+          ...(rawData.roots_nouns || []),
+          ...(rawData.roots_adjectives || []),
+          ...(rawData.roots_verbs || []),
+          ...(rawData.roots_body || [])
+        ]
+      };
+
       this.loaded = true;
     } catch (error) {
       console.error('Failed to load particles:', error);
