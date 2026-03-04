@@ -245,12 +245,20 @@ class GameUI {
   }
 
   addHelperEndingToWord(ending) {
-    // Add helper ending as a pseudo-particle for display
-    this.selectedParticles.push({
+    // Check if this helper ending is already used
+    const helperParticle = {
       particle: ending,
       type: 'ending',
       meaning: 'Helper ending'
-    });
+    };
+
+    if (this.isParticleAlreadyUsed(helperParticle)) {
+      this.showFeedback('Ending already used', 'warning');
+      return;
+    }
+
+    // Add helper ending as a pseudo-particle for display
+    this.selectedParticles.push(helperParticle);
     this.renderSelectedParticles();
     this.updateCombinedWord();
     this.particleSearch.focus();
@@ -280,7 +288,20 @@ class GameUI {
     });
   }
 
+  isParticleAlreadyUsed(particle) {
+    // Check if this exact particle is already in the selected list
+    return this.selectedParticles.some(p =>
+      p.particle === particle.particle && p.type === particle.type
+    );
+  }
+
   handleParticleClick(particle) {
+    // Check if particle is already used
+    if (this.isParticleAlreadyUsed(particle)) {
+      this.showFeedback('Particle already used', 'warning');
+      return;
+    }
+
     // Add particle to selected list
     this.selectedParticles.push({ ...particle });
     this.renderSelectedParticles();
@@ -515,6 +536,15 @@ class GameUI {
   }
 
   addParticleFromAutocomplete(particle) {
+    // Check if particle is already used
+    if (this.isParticleAlreadyUsed(particle)) {
+      this.showFeedback('Particle already used', 'warning');
+      this.particleSearch.value = '';
+      this.hideAutocomplete();
+      this.particleSearch.focus();
+      return;
+    }
+
     this.selectedParticles.push({ ...particle });
     this.renderSelectedParticles();
     this.updateCombinedWord();

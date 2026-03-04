@@ -349,24 +349,33 @@ class GameEngine {
   }
 
   // Optimized version that works with string array for better performance
+  // Each particle can only be used once
   canBeComposedOfParticlesOptimized(word, particleStrings) {
-    const n = word.length;
-    const dp = new Array(n + 1).fill(false);
-    dp[0] = true;
+    // Use backtracking with a set to track used particle indices
+    const used = new Set();
+    return this._canComposeSingleUse(word, 0, particleStrings, used);
+  }
 
-    for (let i = 1; i <= n; i++) {
-      if (!dp[i]) {
-        for (const particle of particleStrings) {
-          const pLen = particle.length;
-          if (pLen <= i && dp[i - pLen] && word.slice(i - pLen, i) === particle) {
-            dp[i] = true;
-            break;
-          }
+  // Recursive helper that ensures each particle is used at most once
+  _canComposeSingleUse(word, pos, particleStrings, used) {
+    if (pos === word.length) return true;
+
+    for (let i = 0; i < particleStrings.length; i++) {
+      if (used.has(i)) continue;
+
+      const particle = particleStrings[i];
+      const pLen = particle.length;
+
+      if (pos + pLen <= word.length && word.slice(pos, pos + pLen) === particle) {
+        used.add(i);
+        if (this._canComposeSingleUse(word, pos + pLen, particleStrings, used)) {
+          return true;
         }
+        used.delete(i);
       }
     }
 
-    return dp[n];
+    return false;
   }
 
   // Validate particle usage for any word (not just current round)
