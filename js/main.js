@@ -141,18 +141,38 @@ class GameUI {
   updateRoguelikeUI() {
     const panel = document.getElementById('roguelike-panel');
     const newRoundBtn = document.getElementById('new-round-btn');
+    const usedWordsSection = document.getElementById('used-words-section');
 
     if (game.roguelikeMode) {
       panel.classList.remove('hidden');
       newRoundBtn.style.display = 'none';
+      usedWordsSection.classList.remove('hidden');
 
       document.getElementById('roguelike-round').textContent = roguelikeState.currentRound;
       document.getElementById('min-length-req').textContent = roguelikeState.getMinWordLength();
       document.getElementById('roguelike-total-score').textContent = roguelikeState.totalScore;
+
+      this.renderUsedWords();
     } else {
       panel.classList.add('hidden');
       newRoundBtn.style.display = '';
+      usedWordsSection.classList.add('hidden');
     }
+  }
+
+  renderUsedWords() {
+    const container = document.getElementById('used-words-list');
+    if (!container) return;
+
+    const usedWords = roguelikeState.usedWords;
+    if (usedWords.length === 0) {
+      container.innerHTML = '<span class="no-words">No words used yet</span>';
+      return;
+    }
+
+    container.innerHTML = usedWords
+      .map(word => `<span class="used-word">${word}</span>`)
+      .join('');
   }
 
   renderHelperEndings() {
@@ -491,6 +511,10 @@ class GameUI {
         this.updateBestWord();
         this.celebrateBestWord();
       }
+      // Update used words display in roguelike mode
+      if (game.roguelikeMode) {
+        this.renderUsedWords();
+      }
     } else if (!result.guess.isValidWord) {
       this.showFeedback('Not a valid German word', 'error');
     } else {
@@ -503,8 +527,19 @@ class GameUI {
     this.updateCombinedWord();
     this.hideAutocomplete();
 
-    // Check if round is over
-    if (game.isRoundOver) {
+    // Check if round is over (either guesses exhausted OR target met in roguelike)
+    let roundComplete = game.isRoundOver;
+
+    if (game.roguelikeMode && result.guess.isValidWord && result.guess.usesParticles) {
+      // In roguelike mode, end round immediately if we hit the target length
+      const minLength = roguelikeState.getMinWordLength();
+      if (result.guess.word.length >= minLength) {
+        roundComplete = true;
+        this.showFeedback(`Target reached! ${result.guess.word.length} letters`, 'success');
+      }
+    }
+
+    if (roundComplete) {
       setTimeout(() => this.handleRoundComplete(), 500);
     }
 

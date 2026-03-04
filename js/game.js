@@ -79,9 +79,14 @@ class GameEngine {
       return { success: false, error: 'Please enter a word' };
     }
 
-    // Check if already guessed
+    // Check if already guessed this round
     if (this.currentRound.guesses.includes(normalizedWord)) {
       return { success: false, error: 'Already guessed', duplicate: true };
+    }
+
+    // In roguelike mode, check if word was used in a previous round
+    if (this.roguelikeMode && roguelikeState.isWordUsed(normalizedWord)) {
+      return { success: false, error: 'Already used in a previous round', duplicate: true };
     }
 
     // Validate word exists in dictionary
@@ -106,6 +111,11 @@ class GameEngine {
       if (guess.score > this.currentRound.bestScore) {
         this.currentRound.bestWord = normalizedWord;
         this.currentRound.bestScore = guess.score;
+      }
+
+      // In roguelike mode, track used words so they can't be reused
+      if (this.roguelikeMode) {
+        roguelikeState.addUsedWord(normalizedWord);
       }
     }
 

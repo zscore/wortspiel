@@ -31,6 +31,19 @@ class RoguelikeState {
 
     // Helper endings (earned on even rounds)
     this.helperEndings = [];
+
+    // Words used during this run (cannot be reused)
+    this.usedWords = [];
+  }
+
+  addUsedWord(word) {
+    if (!this.usedWords.includes(word)) {
+      this.usedWords.push(word);
+    }
+  }
+
+  isWordUsed(word) {
+    return this.usedWords.includes(word);
   }
 
   getStartingParticles() {
@@ -61,8 +74,8 @@ class RoguelikeState {
   }
 
   getMinWordLength() {
-    // Round 1: 4, Round 2: 5, etc. Cap at 10
-    return Math.min(3 + this.currentRound, 10);
+    // Round 1: 6, Round 2: 7, etc. No cap!
+    return 5 + this.currentRound;
   }
 
   addParticle(particle) {

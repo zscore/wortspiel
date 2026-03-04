@@ -669,6 +669,49 @@ body {
   color: var(--color-success);
 }
 
+/* Used Words Section (Roguelike Mode) */
+.used-words-section {
+  background: var(--color-surface);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1rem;
+}
+
+.used-words-section.hidden {
+  display: none;
+}
+
+.used-words-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.used-words-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.used-word {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.no-words {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
 /* Round Controls */
 .round-controls {
   text-align: center;
