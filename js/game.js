@@ -165,27 +165,27 @@ class GameEngine {
     };
   }
 
-  // Check if a word can be entirely composed of available particles
-  canBeComposedOfParticles(word, particles, usedParticles = []) {
-    // Base case: word fully consumed
-    if (word === '') {
-      return { valid: true, particlesUsed: usedParticles };
-    }
+  // Check if a word can be entirely composed of available particles using DP
+  canBeComposedOfParticles(word, particles) {
+    const n = word.length;
+    // dp[i] = true if word[0:i] can be composed of particles
+    const dp = new Array(n + 1).fill(false);
+    dp[0] = true;
 
-    // Try each particle - see if it matches the front of the word
-    for (const particle of particles) {
-      if (word.startsWith(particle.particle)) {
-        // Recursively try to consume the rest
-        const remaining = word.slice(particle.particle.length);
-        const result = this.canBeComposedOfParticles(remaining, particles, [...usedParticles, particle]);
-        if (result.valid) {
-          return result;
+    for (let i = 1; i <= n; i++) {
+      for (const particle of particles) {
+        const pLen = particle.particle.length;
+        if (pLen <= i && dp[i - pLen]) {
+          const substr = word.slice(i - pLen, i);
+          if (substr === particle.particle) {
+            dp[i] = true;
+            break;
+          }
         }
       }
     }
 
-    // No particle matched - word cannot be composed
-    return { valid: false, particlesUsed: [] };
+    return { valid: dp[n], particlesUsed: [] };
   }
 
   // Find the longest possible word using the current particles
@@ -193,24 +193,44 @@ class GameEngine {
     if (!this.currentRound || !dictionary.loaded) return null;
 
     const particles = this.getAvailableParticles();
-    let longestWord = null;
-    let longestLength = 0;
 
-    // Search through dictionary for words that can be entirely composed of our particles
-    for (const word of dictionary.words) {
-      // Skip very short or very long words for performance
-      if (word.length < 4 || word.length > 25) continue;
+    // Build a set of particle strings for quick lookup
+    const particleStrings = particles.map(p => p.particle);
 
-      // Check if this word can be entirely composed of our particles
-      const particleCheck = this.canBeComposedOfParticles(word, particles);
+    // Get words sorted by length descending (longest first)
+    // This lets us return early once we find a match
+    const sortedWords = dictionary.getSortedByLength();
 
-      if (particleCheck.valid && word.length > longestLength) {
-        longestWord = word;
-        longestLength = word.length;
+    for (const word of sortedWords) {
+      if (word.length < 4) continue; // Skip very short words
+
+      if (this.canBeComposedOfParticlesOptimized(word, particleStrings)) {
+        return word;
       }
     }
 
-    return longestWord;
+    return null;
+  }
+
+  // Optimized version that works with string array for better performance
+  canBeComposedOfParticlesOptimized(word, particleStrings) {
+    const n = word.length;
+    const dp = new Array(n + 1).fill(false);
+    dp[0] = true;
+
+    for (let i = 1; i <= n; i++) {
+      if (!dp[i]) {
+        for (const particle of particleStrings) {
+          const pLen = particle.length;
+          if (pLen <= i && dp[i - pLen] && word.slice(i - pLen, i) === particle) {
+            dp[i] = true;
+            break;
+          }
+        }
+      }
+    }
+
+    return dp[n];
   }
 
   // Validate particle usage for any word (not just current round)

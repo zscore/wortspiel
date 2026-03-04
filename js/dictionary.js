@@ -5,6 +5,7 @@ class Dictionary {
     this.words = null;
     this.loaded = false;
     this.loading = false;
+    this._sortedByLength = null;
   }
 
   async load(progressCallback) {
@@ -66,6 +67,17 @@ class Dictionary {
     }
 
     return results;
+  }
+
+  // Get words sorted by length (longest first), cached for performance
+  getSortedByLength() {
+    if (!this.loaded) return [];
+
+    if (!this._sortedByLength) {
+      this._sortedByLength = [...this.words].sort((a, b) => b.length - a.length);
+    }
+
+    return this._sortedByLength;
   }
 
   // Get total word count
