@@ -1054,6 +1054,29 @@ body {
   color: #fcd34d;
 }
 
+/* Capitulate Button */
+.capitulate-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  align-self: center;
+}
+
+.capitulate-btn:hover {
+  background: var(--color-error);
+  color: white;
+  border-color: var(--color-error);
+}
+
+.capitulate-btn.hidden {
+  display: none;
+}
+
 /* Helper Endings Section */
 .particle-section.helper-endings {
   border-top: 1px dashed #e2e8f0;
@@ -1371,4 +1394,174 @@ body {
   font-style: italic;
   opacity: 0.7;
   font-size: 0.9rem;
+}
+
+/* ===== STARTER SELECTION STYLES ===== */
+#starter-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+}
+
+.starter-selection {
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.starter-selection h2 {
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+}
+
+.starter-instruction {
+  color: var(--color-text-muted);
+  margin: 0 0 1.5rem;
+}
+
+.starter-section {
+  background: var(--color-surface);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.starter-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.starter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.starter-card {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 2px solid;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  min-width: 80px;
+  text-align: center;
+  background: var(--color-surface);
+}
+
+.starter-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.starter-card.prefix {
+  border-color: var(--tile-prefix-border);
+}
+.starter-card.prefix:hover,
+.starter-card.prefix.selected {
+  background: var(--tile-prefix);
+}
+
+.starter-card.root {
+  border-color: var(--tile-root-border);
+}
+.starter-card.root:hover,
+.starter-card.root.selected {
+  background: var(--tile-root);
+}
+
+.starter-card.suffix {
+  border-color: var(--tile-suffix-border);
+}
+.starter-card.suffix:hover,
+.starter-card.suffix.selected {
+  background: var(--tile-suffix);
+}
+
+.starter-card.selected {
+  box-shadow: 0 0 0 3px var(--color-primary), var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.starter-card-particle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: block;
+}
+
+.starter-card.prefix .starter-card-particle { color: var(--tile-prefix-text); }
+.starter-card.root .starter-card-particle { color: var(--tile-root-text); }
+.starter-card.suffix .starter-card-particle { color: var(--tile-suffix-text); }
+
+.starter-card-meaning {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.starter-selection-summary {
+  background: var(--color-surface);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  margin: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.starter-selection-summary .label {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+#starter-selected-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.selected-starter {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  min-width: 50px;
+  text-align: center;
+}
+
+.selected-starter.prefix {
+  background: var(--tile-prefix);
+  color: var(--tile-prefix-text);
+}
+
+.selected-starter.root {
+  background: var(--tile-root);
+  color: var(--tile-root-text);
+}
+
+.selected-starter.suffix {
+  background: var(--tile-suffix);
+  color: var(--tile-suffix-text);
+}
+
+.plus {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+#start-run-btn {
+  width: 100%;
+  max-width: 200px;
+}
+
+#start-run-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

@@ -70,6 +70,7 @@ class GameEngine {
       return { success: false, error: 'No active round' };
     }
 
+    // Check if out of guesses
     if (this.currentRound.guesses.length >= this.maxGuesses) {
       return { success: false, error: 'No guesses remaining' };
     }
@@ -95,6 +96,16 @@ class GameEngine {
 
     // Check particle usage
     const particleCheck = this.validateParticleUsage(normalizedWord);
+
+    // In roguelike mode, reject invalid words immediately without counting
+    if (this.roguelikeMode) {
+      if (!isValidWord) {
+        return { success: false, error: 'Not a valid German word', rejected: true };
+      }
+      if (!particleCheck.valid) {
+        return { success: false, error: 'Must use the given particles', rejected: true };
+      }
+    }
 
     // Check if word meets minimum length requirement (roguelike mode)
     const minLength = this.currentRound.minWordLength || 0;
@@ -134,7 +145,8 @@ class GameEngine {
       success: true,
       guess,
       guessesRemaining: this.maxGuesses - this.currentRound.guesses.length,
-      isNewBest: guess.score > 0 && guess.score === this.currentRound.bestScore
+      isNewBest: guess.score > 0 && guess.score === this.currentRound.bestScore,
+      isRoundOver: this.currentRound.guesses.length >= this.maxGuesses
     };
   }
 

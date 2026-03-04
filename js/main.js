@@ -13,6 +13,10 @@ class GameUI {
     this.pendingRewards = null;
     this.selectedParticleReward = null;
     this.selectedEndingReward = null;
+    // Starter selection
+    this.selectedStarterPrefix = null;
+    this.selectedStarterRoot = null;
+    this.selectedStarterSuffix = null;
   }
 
   async init() {
@@ -113,7 +117,19 @@ class GameUI {
       const seed = seedValue ? parseInt(seedValue, 10) : null;
       seedInput.value = '';
       game.setRoguelikeMode(true, seed);
-      this.startGame();
+      this.showStarterSelection();
+    });
+
+    // Start run button (starter selection screen)
+    document.getElementById('start-run-btn').addEventListener('click', () => {
+      if (this.selectedStarterPrefix && this.selectedStarterRoot && this.selectedStarterSuffix) {
+        roguelikeState.setStartingParticles({
+          prefix: this.selectedStarterPrefix,
+          root: this.selectedStarterRoot,
+          suffix: this.selectedStarterSuffix
+        });
+        this.startGame();
+      }
     });
 
     // New run button (game over modal)
@@ -130,6 +146,19 @@ class GameUI {
     document.getElementById('cheat-max-btn').addEventListener('click', () => {
       this.showCheatMaxWord();
     });
+
+    // Capitulate button
+    document.getElementById('capitulate-btn').addEventListener('click', () => {
+      this.handleCapitulate();
+    });
+  }
+
+  handleCapitulate() {
+    if (confirm('Are you sure you want to give up this run?')) {
+      const summary = game.getRoundSummary();
+      roguelikeState.endRun('capitulated');
+      this.showGameOver(summary);
+    }
   }
 
   showCheatMinWord() {
@@ -264,11 +293,13 @@ class GameUI {
     const panel = document.getElementById('roguelike-panel');
     const newRoundBtn = document.getElementById('new-round-btn');
     const usedWordsSection = document.getElementById('used-words-section');
+    const capitulateBtnEl = document.getElementById('capitulate-btn');
 
     if (game.roguelikeMode) {
       panel.classList.remove('hidden');
       newRoundBtn.style.display = 'none';
       usedWordsSection.classList.remove('hidden');
+      capitulateBtnEl.classList.remove('hidden');
 
       document.getElementById('roguelike-round').textContent = roguelikeState.currentRound;
       document.getElementById('min-length-req').textContent = roguelikeState.getMinWordLength();
@@ -280,6 +311,7 @@ class GameUI {
       panel.classList.add('hidden');
       newRoundBtn.style.display = '';
       usedWordsSection.classList.add('hidden');
+      capitulateBtnEl.classList.add('hidden');
     }
   }
 
@@ -647,8 +679,13 @@ class GameUI {
     const result = game.submitGuess(word);
 
     if (!result.success) {
-      this.showFeedback(result.error, result.duplicate ? 'warning' : 'error');
-      this.shakeInput();
+      if (result.rejected) {
+        // In roguelike mode, invalid words are rejected without penalty
+        this.showFeedback(result.error, 'warning');
+      } else {
+        this.showFeedback(result.error, result.duplicate ? 'warning' : 'error');
+        this.shakeInput();
+      }
       return;
     }
 
@@ -662,7 +699,7 @@ class GameUI {
       // Check if word meets length requirement in roguelike mode
       if (game.roguelikeMode && !result.guess.meetsLengthRequirement) {
         const minLength = roguelikeState.getMinWordLength();
-        this.showFeedback(`Too short! Need ${minLength}+ letters`, 'warning');
+        this.showFeedback(`Need ${minLength}+ letters (got ${result.guess.word.length})`, 'warning');
         // Still update best word display (but don't celebrate)
         if (result.isNewBest) {
           this.updateBestWord();
@@ -694,16 +731,25 @@ class GameUI {
     this.updateCombinedWord();
     this.hideAutocomplete();
 
-    // Check if round is over (either guesses exhausted OR target met in roguelike)
-    let roundComplete = game.isRoundOver;
+    // Check if round is over
+    let roundComplete = false;
 
-    if (game.roguelikeMode && result.guess.isValidWord && result.guess.usesParticles) {
-      // In roguelike mode, end round immediately if we hit the target length
-      const minLength = roguelikeState.getMinWordLength();
-      if (result.guess.word.length >= minLength) {
-        roundComplete = true;
-        this.showFeedback(`Target reached! ${result.guess.word.length} letters`, 'success');
+    if (game.roguelikeMode) {
+      // In roguelike mode, round completes when target length is met OR guesses exhausted
+      if (result.guess.isValidWord && result.guess.usesParticles) {
+        const minLength = roguelikeState.getMinWordLength();
+        if (result.guess.word.length >= minLength) {
+          roundComplete = true;
+          this.showFeedback(`Target reached! ${result.guess.word.length} letters`, 'success');
+        }
       }
+      // Also complete if out of guesses
+      if (result.isRoundOver) {
+        roundComplete = true;
+      }
+    } else {
+      // Classic mode - round over when guesses exhausted
+      roundComplete = game.isRoundOver;
     }
 
     if (roundComplete) {
@@ -1033,11 +1079,15 @@ class GameUI {
   showGameOver(summary) {
     const modal = document.getElementById('game-over-modal');
 
-    // Set reason
-    const minLength = summary.roguelike?.minWordLength || roguelikeState.getMinWordLength();
-    const achieved = summary.bestWord ? summary.bestWord.length : 0;
-    document.getElementById('game-over-reason').textContent =
-      `Needed a ${minLength}+ letter word, but your best was ${achieved} letters.`;
+    // Set reason based on end type
+    const reasonEl = document.getElementById('game-over-reason');
+    if (roguelikeState.endReason === 'capitulated') {
+      reasonEl.textContent = 'You gave up.';
+    } else {
+      const minLength = summary.roguelike?.minWordLength || roguelikeState.getMinWordLength();
+      const achieved = summary.bestWord ? summary.bestWord.length : 0;
+      reasonEl.textContent = `Needed a ${minLength}+ letter word, but your best was ${achieved} letters.`;
+    }
 
     // Set stats
     document.getElementById('final-round').textContent = roguelikeState.currentRound;
@@ -1084,6 +1134,99 @@ class GameUI {
 
   hideGameOverModal() {
     document.getElementById('game-over-modal').classList.add('hidden');
+  }
+
+  // Starter selection methods
+  showStarterSelection() {
+    this.showScreen('starter');
+    this.resetStarterSelections();
+    this.renderStarterOptions();
+  }
+
+  resetStarterSelections() {
+    this.selectedStarterPrefix = null;
+    this.selectedStarterRoot = null;
+    this.selectedStarterSuffix = null;
+    this.updateStarterDisplay();
+    document.getElementById('start-run-btn').disabled = true;
+  }
+
+  renderStarterOptions() {
+    const allParticles = particleManager.getAllParticles();
+
+    // Filter by type and show high/medium commonality only
+    const prefixes = allParticles.filter(p => p.type === 'prefix' && p.commonality !== 'low');
+    const roots = allParticles.filter(p => p.type === 'root' && p.commonality !== 'low');
+    const suffixes = allParticles.filter(p => p.type === 'suffix' && p.commonality !== 'low');
+
+    // Shuffle and take a subset
+    const shuffleTake = (arr, count) => {
+      const shuffled = [...arr].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, count);
+    };
+
+    this.renderStarterGroup('starter-prefixes', shuffleTake(prefixes, 6), 'prefix');
+    this.renderStarterGroup('starter-roots', shuffleTake(roots, 8), 'root');
+    this.renderStarterGroup('starter-suffixes', shuffleTake(suffixes, 6), 'suffix');
+  }
+
+  renderStarterGroup(containerId, particles, type) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+
+    particles.forEach(p => {
+      const card = document.createElement('button');
+      card.className = `starter-card ${type}`;
+      card.innerHTML = `
+        <span class="starter-card-particle">${p.particle}</span>
+        <span class="starter-card-meaning">${p.meaning}</span>
+      `;
+      card.addEventListener('click', (e) => this.selectStarter(p, type, e.currentTarget));
+      container.appendChild(card);
+    });
+  }
+
+  selectStarter(particle, type, cardElement) {
+    // Find the container for this type
+    const containerId = type === 'prefix' ? 'starter-prefixes' :
+                        type === 'root' ? 'starter-roots' : 'starter-suffixes';
+    const container = document.getElementById(containerId);
+
+    // Clear previous selection of this type
+    container.querySelectorAll('.starter-card').forEach(card => {
+      card.classList.remove('selected');
+    });
+
+    // Select this one
+    cardElement.classList.add('selected');
+
+    // Store selection
+    if (type === 'prefix') {
+      this.selectedStarterPrefix = particle;
+    } else if (type === 'root') {
+      this.selectedStarterRoot = particle;
+    } else {
+      this.selectedStarterSuffix = particle;
+    }
+
+    this.updateStarterDisplay();
+    this.checkStarterComplete();
+  }
+
+  updateStarterDisplay() {
+    document.getElementById('selected-prefix').textContent =
+      this.selectedStarterPrefix ? this.selectedStarterPrefix.particle : '-';
+    document.getElementById('selected-root').textContent =
+      this.selectedStarterRoot ? this.selectedStarterRoot.particle : '-';
+    document.getElementById('selected-suffix').textContent =
+      this.selectedStarterSuffix ? this.selectedStarterSuffix.particle : '-';
+  }
+
+  checkStarterComplete() {
+    const allSelected = this.selectedStarterPrefix &&
+                        this.selectedStarterRoot &&
+                        this.selectedStarterSuffix;
+    document.getElementById('start-run-btn').disabled = !allSelected;
   }
 
   showScreen(screenName) {

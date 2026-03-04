@@ -33,6 +33,42 @@
       </div>
     </div>
 
+    <!-- Starter Selection Screen (Roguelike Mode) -->
+    <div id="starter-screen" class="screen hidden">
+      <div class="starter-selection">
+        <h2>Choose Your Starting Particles</h2>
+        <p class="starter-instruction">Select one of each type to begin your run</p>
+
+        <div class="starter-section">
+          <h3>Choose a Prefix</h3>
+          <div id="starter-prefixes" class="starter-grid"></div>
+        </div>
+
+        <div class="starter-section">
+          <h3>Choose a Root</h3>
+          <div id="starter-roots" class="starter-grid"></div>
+        </div>
+
+        <div class="starter-section">
+          <h3>Choose a Suffix</h3>
+          <div id="starter-suffixes" class="starter-grid"></div>
+        </div>
+
+        <div class="starter-selection-summary">
+          <span class="label">Selected:</span>
+          <div id="starter-selected-display">
+            <span id="selected-prefix" class="selected-starter prefix">-</span>
+            <span class="plus">+</span>
+            <span id="selected-root" class="selected-starter root">-</span>
+            <span class="plus">+</span>
+            <span id="selected-suffix" class="selected-starter suffix">-</span>
+          </div>
+        </div>
+
+        <button id="start-run-btn" class="btn-primary" disabled>Start Run</button>
+      </div>
+    </div>
+
     <!-- Loading Screen -->
     <div id="loading-screen" class="screen">
       <div class="loader"></div>
@@ -59,6 +95,7 @@
           <span class="label">Seed</span>
           <span id="roguelike-seed">-</span>
         </div>
+        <button id="capitulate-btn" class="capitulate-btn hidden">Give Up</button>
       </div>
 
       <!-- Score Display -->

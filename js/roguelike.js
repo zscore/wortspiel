@@ -23,7 +23,7 @@ class RoguelikeState {
     this.endReason = null;
     this.runSeed = null;
 
-    // Starting particles (randomized at run start)
+    // Starting particles (selected by player at run start)
     this.startingParticles = null;
 
     // Permanent particle pool (acquired through rewards)
@@ -68,8 +68,8 @@ class RoguelikeState {
   }
 
   getMinWordLength() {
-    // Round 1: 6, Round 2: 7, etc. No cap!
-    return 5 + this.currentRound;
+    // Round 1: 4, Round 2: 5, etc. No cap!
+    return 3 + this.currentRound;
   }
 
   addParticle(particle) {
@@ -109,31 +109,30 @@ class RoguelikeState {
     // Generate or use provided seed
     this.runSeed = seed !== null ? seed : Math.floor(Math.random() * 2147483647);
 
-    // Set seed and generate randomized starting particles
-    let usedRandomized = false;
-    try {
-      if (particleManager && particleManager.loaded) {
-        particleManager.setSeed(this.runSeed);
-        const conditions = particleManager.getStartConditions();
-        particleManager.clearSeed();
-        if (conditions) {
-          this.startingParticles = conditions;
-          usedRandomized = true;
-        } else {
-          this.startingParticles = this.getDefaultStartingParticles();
-        }
-      } else {
-        console.warn('particleManager not ready, using defaults');
-        this.startingParticles = this.getDefaultStartingParticles();
-      }
-    } catch (e) {
-      console.error('Error getting start conditions:', e);
-      this.startingParticles = this.getDefaultStartingParticles();
-    }
+    // Starting particles will be set by player selection
+    this.startingParticles = {
+      prefixes: [],
+      roots: [],
+      suffixes: []
+    };
 
+    // Run becomes active after player selects starting particles
+    this.isRunActive = false;
+    console.log('Roguelike run initialized - seed:', this.runSeed);
+  }
+
+  setStartingParticles(selected) {
+    this.startingParticles = {
+      prefixes: selected.prefix ? [selected.prefix] : [],
+      roots: selected.root ? [selected.root] : [],
+      suffixes: selected.suffix ? [selected.suffix] : []
+    };
     this.isRunActive = true;
-    console.log('Roguelike run - seed:', this.runSeed, 'randomized:', usedRandomized);
-    console.log('Starting particles:', this.startingParticles.roots.map(p => p.particle).join(', '));
+    console.log('Starting particles set:',
+      this.startingParticles.prefixes.map(p => p.particle).join(', '),
+      this.startingParticles.roots.map(p => p.particle).join(', '),
+      this.startingParticles.suffixes.map(p => p.particle).join(', ')
+    );
   }
 
   getDefaultStartingParticles() {
@@ -196,9 +195,9 @@ class RoguelikeState {
       }
     }
 
-    // Offer endings on every 5th round (5, 10, 15...)
+    // Offer endings on round 2 (5-letter round) and every 5th round after
     let endingRewards = [];
-    if (this.currentRound % 5 === 0) {
+    if (this.currentRound === 2 || this.currentRound % 5 === 0) {
       const availableEndings = HELPER_ENDINGS.filter(e => !this.helperEndings.includes(e.ending));
       const shuffledEndings = this.shuffle([...availableEndings]);
       endingRewards = shuffledEndings.slice(0, 2);
