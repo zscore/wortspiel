@@ -22,7 +22,12 @@ class ParticleManager {
           ...(rawData.roots_adjectives || []),
           ...(rawData.roots_verbs || []),
           ...(rawData.roots_body || [])
-        ]
+        ],
+        startConditions: rawData.startConditions || {
+          rootCount: 3,
+          suffixCount: 2,
+          prefixCount: 2
+        }
       };
 
       this.loaded = true;
@@ -77,6 +82,21 @@ class ParticleManager {
       [array[i], array[j]] = [array[j], array[i]];
     }
     return array;
+  }
+
+  // Get randomized start conditions
+  getStartConditions(difficulty = 'medium') {
+    if (!this.loaded) {
+      throw new Error('Particles not loaded');
+    }
+
+    const { rootCount, suffixCount, prefixCount } = this.data.startConditions;
+
+    return {
+      roots: this.selectRandom(this.data.roots, rootCount, difficulty, 'root'),
+      suffixes: this.selectRandom(this.data.suffixes, suffixCount, difficulty, 'suffix'),
+      prefixes: this.selectRandom(this.data.prefixes, prefixCount, difficulty, 'prefix')
+    };
   }
 
   // Get all particles as a flat array

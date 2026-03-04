@@ -326,5 +326,10 @@
     { "particle": "magen", "meaning": "stomach", "commonality": "medium" },
     { "particle": "leber", "meaning": "liver", "commonality": "low" },
     { "particle": "niere", "meaning": "kidney", "commonality": "low" }
-  ]
+  ],
+  "startConditions": {
+    "rootCount": 3,
+    "suffixCount": 2,
+    "prefixCount": 2
+  }
 }
