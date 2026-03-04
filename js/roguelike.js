@@ -21,6 +21,10 @@ class RoguelikeState {
     this.isRunActive = false;
     this.runEnded = false;
     this.endReason = null;
+    this.runSeed = null;
+
+    // Starting particles (randomized at run start)
+    this.startingParticles = null;
 
     // Permanent particle pool (acquired through rewards)
     this.permanentPool = {
@@ -47,21 +51,11 @@ class RoguelikeState {
   }
 
   getStartingParticles() {
-    return {
-      prefixes: [
-        { particle: 'un', meaning: 'negation', commonality: 'high', type: 'prefix' },
-        { particle: 'ver', meaning: 'change/completion', commonality: 'high', type: 'prefix' }
-      ],
-      roots: [
-        { particle: 'arbeit', meaning: 'work', commonality: 'high', type: 'root' },
-        { particle: 'freund', meaning: 'friend', commonality: 'high', type: 'root' },
-        { particle: 'stand', meaning: 'state', commonality: 'medium', type: 'root' }
-      ],
-      suffixes: [
-        { particle: 'ung', meaning: 'action (noun)', commonality: 'high', type: 'suffix' },
-        { particle: 'lich', meaning: 'like (adj)', commonality: 'high', type: 'suffix' }
-      ]
-    };
+    if (this.startingParticles) {
+      return this.startingParticles;
+    }
+    // Fallback if not initialized (shouldn't happen)
+    return particleManager.getStartConditions();
   }
 
   getAllAvailableParticles() {
@@ -109,9 +103,60 @@ class RoguelikeState {
     this.isRunActive = false;
   }
 
-  startRun() {
+  startRun(seed = null) {
     this.reset();
+
+    // Generate or use provided seed
+    this.runSeed = seed !== null ? seed : Math.floor(Math.random() * 2147483647);
+
+    // Set seed and generate randomized starting particles
+    let usedRandomized = false;
+    try {
+      if (particleManager && particleManager.loaded) {
+        particleManager.setSeed(this.runSeed);
+        const conditions = particleManager.getStartConditions();
+        particleManager.clearSeed();
+        if (conditions) {
+          this.startingParticles = conditions;
+          usedRandomized = true;
+        } else {
+          this.startingParticles = this.getDefaultStartingParticles();
+        }
+      } else {
+        console.warn('particleManager not ready, using defaults');
+        this.startingParticles = this.getDefaultStartingParticles();
+      }
+    } catch (e) {
+      console.error('Error getting start conditions:', e);
+      this.startingParticles = this.getDefaultStartingParticles();
+    }
+
     this.isRunActive = true;
+    console.log('Roguelike run - seed:', this.runSeed, 'randomized:', usedRandomized);
+    console.log('Starting particles:', this.startingParticles.roots.map(p => p.particle).join(', '));
+  }
+
+  getDefaultStartingParticles() {
+    // Fallback particles if randomization fails
+    return {
+      prefixes: [
+        { particle: 'un', meaning: 'negation', commonality: 'high', type: 'prefix' },
+        { particle: 'ver', meaning: 'change/completion', commonality: 'high', type: 'prefix' }
+      ],
+      roots: [
+        { particle: 'arbeit', meaning: 'work', commonality: 'high', type: 'root' },
+        { particle: 'freund', meaning: 'friend', commonality: 'high', type: 'root' },
+        { particle: 'stand', meaning: 'state', commonality: 'medium', type: 'root' }
+      ],
+      suffixes: [
+        { particle: 'ung', meaning: 'action (noun)', commonality: 'high', type: 'suffix' },
+        { particle: 'lich', meaning: 'like (adj)', commonality: 'high', type: 'suffix' }
+      ]
+    };
+  }
+
+  getSeed() {
+    return this.runSeed;
   }
 
   // Generate reward options after completing a round
@@ -125,15 +170,35 @@ class RoguelikeState {
 
     // Get all particles from the manager and filter out owned ones
     const allParticles = particleManager.getAllParticles();
-    const available = allParticles.filter(p => !ownedSet.has(p.particle));
+    let available = allParticles.filter(p => !ownedSet.has(p.particle));
 
-    // Shuffle and take 3
-    const shuffled = this.shuffle([...available]);
-    const particleRewards = shuffled.slice(0, 3);
+    // Weighted particle selection: 10% prefix, 10% suffix, 80% root
+    const particleRewards = [];
+    for (let i = 0; i < 3; i++) {
+      const roll = Math.random();
+      let targetType;
+      if (roll < 0.1) {
+        targetType = 'prefix';
+      } else if (roll < 0.2) {
+        targetType = 'suffix';
+      } else {
+        targetType = 'root';
+      }
 
-    // Offer endings on even rounds (2, 4, 6...)
+      // Filter available particles by target type
+      const availableOfType = available.filter(p => p.type === targetType);
+      if (availableOfType.length > 0) {
+        const shuffled = this.shuffle([...availableOfType]);
+        const picked = shuffled[0];
+        particleRewards.push(picked);
+        // Remove from available pool to avoid duplicates
+        available = available.filter(p => p.particle !== picked.particle);
+      }
+    }
+
+    // Offer endings on every 5th round (5, 10, 15...)
     let endingRewards = [];
-    if (this.currentRound % 2 === 0) {
+    if (this.currentRound % 5 === 0) {
       const availableEndings = HELPER_ENDINGS.filter(e => !this.helperEndings.includes(e.ending));
       const shuffledEndings = this.shuffle([...availableEndings]);
       endingRewards = shuffledEndings.slice(0, 2);

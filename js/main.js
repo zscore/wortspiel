@@ -11,6 +11,8 @@ class GameUI {
     this.draggedChip = null;
     this.draggedIndex = null;
     this.pendingRewards = null;
+    this.selectedParticleReward = null;
+    this.selectedEndingReward = null;
   }
 
   async init() {
@@ -855,9 +857,13 @@ class GameUI {
     const particleContainer = document.getElementById('reward-particles');
     particleContainer.innerHTML = '';
 
+    // Reset selection tracking
+    this.selectedParticleReward = null;
+    this.selectedEndingReward = null;
+
     this.pendingRewards.particles.forEach(particle => {
       const card = this.createRewardCard(particle, 'particle');
-      card.addEventListener('click', () => this.selectReward(particle, 'particle'));
+      card.addEventListener('click', () => this.selectReward(particle, 'particle', card));
       particleContainer.appendChild(card);
     });
 
@@ -871,7 +877,7 @@ class GameUI {
 
       this.pendingRewards.endings.forEach(ending => {
         const card = this.createRewardCard(ending, 'ending');
-        card.addEventListener('click', () => this.selectReward(ending, 'ending'));
+        card.addEventListener('click', () => this.selectReward(ending, 'ending', card));
         endingsContainer.appendChild(card);
       });
     } else {
@@ -903,16 +909,51 @@ class GameUI {
     return card;
   }
 
-  selectReward(item, type) {
+  selectReward(item, type, cardElement) {
+    const hasEndingsAvailable = this.pendingRewards.endings && this.pendingRewards.endings.length > 0;
+
     if (type === 'particle') {
+      // If already selected a particle, ignore
+      if (this.selectedParticleReward) return;
+
+      this.selectedParticleReward = item;
       roguelikeState.addParticle(item);
+
+      // Mark the card as selected and disable other particle cards
+      cardElement.classList.add('selected');
+      document.querySelectorAll('#reward-particles .reward-card').forEach(card => {
+        if (card !== cardElement) {
+          card.classList.add('disabled');
+        }
+      });
     } else {
+      // If already selected an ending, ignore
+      if (this.selectedEndingReward) return;
+
+      this.selectedEndingReward = item;
       roguelikeState.addHelperEnding(item.ending);
+
+      // Mark the card as selected and disable other ending cards
+      cardElement.classList.add('selected');
+      document.querySelectorAll('#reward-endings .reward-card').forEach(card => {
+        if (card !== cardElement) {
+          card.classList.add('disabled');
+        }
+      });
     }
 
-    this.hideRewardModal();
-    roguelikeState.advanceRound();
-    this.startNewRound();
+    // Check if we've made all required selections
+    const particlePicked = this.selectedParticleReward !== null;
+    const endingPicked = this.selectedEndingReward !== null;
+
+    // On 5th rounds (when endings available), need both; otherwise just particle
+    const allDone = hasEndingsAvailable ? (particlePicked && endingPicked) : particlePicked;
+
+    if (allDone) {
+      this.hideRewardModal();
+      roguelikeState.advanceRound();
+      this.startNewRound();
+    }
   }
 
   hideRewardModal() {

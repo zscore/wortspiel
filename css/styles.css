@@ -1115,6 +1115,24 @@ body {
   color: var(--color-text-muted);
 }
 
+.reward-card.selected {
+  background: #22c55e;
+  border-color: #16a34a;
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.reward-card.selected .reward-particle,
+.reward-card.selected .reward-ending,
+.reward-card.selected .reward-type,
+.reward-card.selected .reward-meaning {
+  color: white;
+}
+.reward-card.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  transform: none;
+}
+
 .reward-section {
   border-top: 1px dashed #e2e8f0;
   padding-top: 1rem;

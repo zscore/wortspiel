@@ -4,6 +4,27 @@ class ParticleManager {
   constructor() {
     this.data = null;
     this.loaded = false;
+    this.seed = null;
+  }
+
+  // Seeded random number generator (mulberry32)
+  seededRandom() {
+    if (this.seed === null) {
+      return Math.random();
+    }
+    this.seed |= 0;
+    this.seed = this.seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(this.seed ^ this.seed >>> 15, 1 | this.seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+
+  setSeed(seed) {
+    this.seed = seed;
+  }
+
+  clearSeed() {
+    this.seed = null;
   }
 
   async load() {
@@ -78,7 +99,7 @@ class ParticleManager {
 
   shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(this.seededRandom() * (i + 1));
       [array[i], array[j]] = [array[j], array[i]];
     }
     return array;
@@ -86,11 +107,13 @@ class ParticleManager {
 
   // Get randomized start conditions
   getStartConditions(difficulty = 'medium') {
-    if (!this.loaded) {
-      throw new Error('Particles not loaded');
+    if (!this.loaded || !this.data) {
+      console.warn('Particles not loaded, cannot get start conditions');
+      return null;
     }
 
-    const { rootCount, suffixCount, prefixCount } = this.data.startConditions;
+    const { rootCount = 3, suffixCount = 2, prefixCount = 2 } = this.data.startConditions || {};
+    console.log('getStartConditions - counts:', { rootCount, suffixCount, prefixCount });
 
     return {
       roots: this.selectRandom(this.data.roots, rootCount, difficulty, 'root'),
