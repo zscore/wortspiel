@@ -261,11 +261,22 @@ class GameUI {
     // Display the word as plain text (no HTML injection issues)
     this.wordPreview.textContent = word;
 
-    // Show detected particles below the preview
+    // Show detected particles below the preview (position-aware)
     const particles = game.getAvailableParticles();
-    const detected = particles.filter(p =>
-      word.toLowerCase().includes(p.particle.toLowerCase())
-    );
+    const wordLower = word.toLowerCase();
+    const detected = particles.filter(p => {
+      const particle = p.particle.toLowerCase();
+      if (p.type === 'prefix') {
+        // Prefix must be at the start
+        return wordLower.startsWith(particle);
+      } else if (p.type === 'suffix') {
+        // Suffix must be at the end
+        return wordLower.endsWith(particle);
+      } else {
+        // Root can be anywhere, but avoid false positives from overlapping with prefix/suffix matches
+        return wordLower.includes(particle);
+      }
+    });
 
     if (detected.length > 0) {
       const detectedHtml = detected.map(p =>

@@ -165,6 +165,29 @@ class GameEngine {
     };
   }
 
+  // Check if a word can be entirely composed of available particles
+  canBeComposedOfParticles(word, particles, usedParticles = []) {
+    // Base case: word fully consumed
+    if (word === '') {
+      return { valid: true, particlesUsed: usedParticles };
+    }
+
+    // Try each particle - see if it matches the front of the word
+    for (const particle of particles) {
+      if (word.startsWith(particle.particle)) {
+        // Recursively try to consume the rest
+        const remaining = word.slice(particle.particle.length);
+        const result = this.canBeComposedOfParticles(remaining, particles, [...usedParticles, particle]);
+        if (result.valid) {
+          return result;
+        }
+      }
+    }
+
+    // No particle matched - word cannot be composed
+    return { valid: false, particlesUsed: [] };
+  }
+
   // Find the longest possible word using the current particles
   findLongestPossibleWord() {
     if (!this.currentRound || !dictionary.loaded) return null;
@@ -173,13 +196,13 @@ class GameEngine {
     let longestWord = null;
     let longestLength = 0;
 
-    // Search through dictionary for words containing our particles
+    // Search through dictionary for words that can be entirely composed of our particles
     for (const word of dictionary.words) {
       // Skip very short or very long words for performance
       if (word.length < 4 || word.length > 25) continue;
 
-      // Check if this word uses our particles
-      const particleCheck = this.validateParticleUsageForWord(word, particles);
+      // Check if this word can be entirely composed of our particles
+      const particleCheck = this.canBeComposedOfParticles(word, particles);
 
       if (particleCheck.valid && word.length > longestLength) {
         longestWord = word;
