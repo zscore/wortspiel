@@ -302,17 +302,157 @@ body {
 /* Word Builder */
 .word-builder {
   display: flex;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-bottom: 1rem;
   position: relative;
 }
 
-.input-wrapper {
-  flex: 1;
+/* Selected Particles Container */
+.selected-particles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem;
+  background: var(--color-surface);
+  border: 2px dashed #e2e8f0;
+  border-radius: var(--radius-md);
+  align-items: center;
+}
+
+.selected-particles:empty::before {
+  content: 'Click particles above or search below';
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* Particle Chip */
+.particle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: grab;
+  border: 2px solid;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  user-select: none;
+}
+
+.particle-chip:active {
+  cursor: grabbing;
+}
+
+.particle-chip.prefix {
+  background: var(--tile-prefix);
+  border-color: var(--tile-prefix-border);
+  color: var(--tile-prefix-text);
+}
+
+.particle-chip.root {
+  background: var(--tile-root);
+  border-color: var(--tile-root-border);
+  color: var(--tile-root-text);
+}
+
+.particle-chip.suffix {
+  background: var(--tile-suffix);
+  border-color: var(--tile-suffix-border);
+  color: var(--tile-suffix-text);
+}
+
+.particle-chip .chip-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.15);
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  line-height: 1;
+  transition: background 0.15s;
+}
+
+.particle-chip .chip-delete:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Drag states */
+.particle-chip.dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
+}
+
+.selected-particles.drag-over {
+  border-color: var(--color-primary);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.particle-chip.drag-over-left::before,
+.particle-chip.drag-over-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.particle-chip.drag-over-left::before {
+  left: -6px;
+}
+
+.particle-chip.drag-over-right::after {
+  right: -6px;
+}
+
+.particle-chip {
   position: relative;
 }
 
-#word-input {
+/* Combined Word Display */
+.combined-word {
+  background: var(--color-surface);
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.combined-word-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.combined-word:empty::before,
+.combined-word-text:empty::before {
+  content: 'Your word will appear here';
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Particle Search */
+.particle-search-wrapper {
+  position: relative;
+}
+
+#particle-search {
   width: 100%;
   padding: 0.75rem 1rem;
   font-size: 1.1rem;
@@ -322,11 +462,11 @@ body {
   transition: border-color 0.2s;
 }
 
-#word-input:focus {
+#particle-search:focus {
   border-color: var(--color-primary);
 }
 
-#word-input::placeholder {
+#particle-search::placeholder {
   color: var(--color-text-muted);
 }
 
@@ -656,17 +796,18 @@ body {
     text-align: center;
   }
 
-  .word-builder {
-    flex-direction: column;
-  }
-
-  .btn-primary {
-    width: 100%;
-  }
-
   .particle-tile {
     min-width: 50px;
     padding: 0.4rem 0.75rem;
     font-size: 1rem;
+  }
+
+  .particle-chip {
+    font-size: 0.9rem;
+    padding: 0.25rem 0.4rem 0.25rem 0.6rem;
+  }
+
+  .combined-word-text {
+    font-size: 1.25rem;
   }
 }

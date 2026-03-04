@@ -2,19 +2,23 @@
 
 class GameUI {
   constructor() {
-    this.wordInput = null;
+    this.particleSearch = null;
     this.submitBtn = null;
     this.autocompleteList = null;
-    this.wordPreview = null;
+    this.selectedParticlesContainer = null;
+    this.combinedWordDisplay = null;
     this.selectedParticles = [];
+    this.draggedChip = null;
+    this.draggedIndex = null;
   }
 
   async init() {
     // Cache DOM elements
-    this.wordInput = document.getElementById('word-input');
+    this.particleSearch = document.getElementById('particle-search');
     this.submitBtn = document.getElementById('submit-btn');
     this.autocompleteList = document.getElementById('autocomplete-list');
-    this.wordPreview = document.getElementById('word-preview');
+    this.selectedParticlesContainer = document.getElementById('selected-particles');
+    this.combinedWordDisplay = document.getElementById('combined-word');
 
     // Set up event listeners
     this.setupEventListeners();
@@ -50,11 +54,21 @@ class GameUI {
     // Submit button
     this.submitBtn.addEventListener('click', () => this.handleSubmit());
 
-    // Enter key in input
-    this.wordInput.addEventListener('keydown', (e) => {
+    // Enter key in search input
+    this.particleSearch.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        this.handleSubmit();
+        // If autocomplete is showing with a focused item, select it
+        const focused = this.autocompleteList.querySelector('.autocomplete-item.focused');
+        if (focused && !this.autocompleteList.classList.contains('hidden')) {
+          focused.click();
+        } else if (this.autocompleteList.querySelectorAll('.autocomplete-item').length === 1) {
+          // Auto-select if only one match
+          this.autocompleteList.querySelector('.autocomplete-item').click();
+        } else if (this.selectedParticles.length > 0) {
+          // Submit the word if we have particles selected
+          this.handleSubmit();
+        }
       } else if (e.key === 'Escape') {
         this.hideAutocomplete();
       } else if (e.key === 'ArrowDown') {
@@ -63,15 +77,19 @@ class GameUI {
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         this.focusAutocompleteItem(-1);
+      } else if (e.key === 'Backspace' && this.particleSearch.value === '' && this.selectedParticles.length > 0) {
+        // Remove last particle when backspace on empty input
+        e.preventDefault();
+        this.removeParticle(this.selectedParticles.length - 1);
       }
     });
 
     // Input changes for autocomplete
-    this.wordInput.addEventListener('input', () => this.handleInputChange());
+    this.particleSearch.addEventListener('input', () => this.handleSearchInput());
 
     // Click outside to close autocomplete
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.word-builder')) {
+      if (!e.target.closest('.particle-search-wrapper')) {
         this.hideAutocomplete();
       }
     });
@@ -95,9 +113,10 @@ class GameUI {
     this.updateGuessesDisplay();
     this.updateBestWord();
     this.clearGuessHistory();
-    this.wordInput.value = '';
-    this.updateWordPreview();
-    this.wordInput.focus();
+    this.particleSearch.value = '';
+    this.renderSelectedParticles();
+    this.updateCombinedWord();
+    this.particleSearch.focus();
   }
 
   renderParticles(particles) {
@@ -125,57 +144,191 @@ class GameUI {
   }
 
   handleParticleClick(particle) {
-    // Add particle to input at cursor position
-    const cursorPos = this.wordInput.selectionStart;
-    const before = this.wordInput.value.slice(0, cursorPos);
-    const after = this.wordInput.value.slice(cursorPos);
+    // Add particle to selected list
+    this.selectedParticles.push({ ...particle });
+    this.renderSelectedParticles();
+    this.updateCombinedWord();
 
-    this.wordInput.value = before + particle.particle + after;
-
-    // Track selected particle
-    this.selectedParticles.push(particle);
-
-    // Update preview
-    this.updateWordPreview();
-
-    // Visual feedback
+    // Visual feedback on the tile
     const tiles = document.querySelectorAll(`.particle-tile[data-particle="${particle.particle}"]`);
     tiles.forEach(tile => {
       tile.classList.add('pop');
       setTimeout(() => tile.classList.remove('pop'), 300);
     });
 
-    // Focus back on input
-    this.wordInput.focus();
-    const newPos = cursorPos + particle.particle.length;
-    this.wordInput.setSelectionRange(newPos, newPos);
+    // Focus back on search
+    this.particleSearch.focus();
   }
 
-  handleInputChange() {
-    const value = this.wordInput.value;
-    this.updateWordPreview();
+  renderSelectedParticles() {
+    this.selectedParticlesContainer.innerHTML = '';
 
-    // Get current word fragment (last part being typed)
-    const cursorPos = this.wordInput.selectionStart;
-    const textBeforeCursor = value.slice(0, cursorPos);
+    this.selectedParticles.forEach((particle, index) => {
+      const chip = document.createElement('div');
+      chip.className = `particle-chip ${particle.type}`;
+      chip.draggable = true;
+      chip.dataset.index = index;
 
-    // Find particles that match what's being typed
+      const text = document.createElement('span');
+      text.className = 'chip-text';
+      text.textContent = particle.particle;
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'chip-delete';
+      deleteBtn.textContent = '×';
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.removeParticle(index);
+      });
+
+      chip.appendChild(text);
+      chip.appendChild(deleteBtn);
+
+      // Drag events
+      chip.addEventListener('dragstart', (e) => this.handleDragStart(e, index));
+      chip.addEventListener('dragend', (e) => this.handleDragEnd(e));
+      chip.addEventListener('dragover', (e) => this.handleDragOver(e, index));
+      chip.addEventListener('dragleave', (e) => this.handleDragLeave(e));
+      chip.addEventListener('drop', (e) => this.handleDrop(e, index));
+
+      this.selectedParticlesContainer.appendChild(chip);
+    });
+
+    // Container drag events for dropping at end
+    this.selectedParticlesContainer.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      this.selectedParticlesContainer.classList.add('drag-over');
+    });
+    this.selectedParticlesContainer.addEventListener('dragleave', (e) => {
+      if (!e.relatedTarget || !this.selectedParticlesContainer.contains(e.relatedTarget)) {
+        this.selectedParticlesContainer.classList.remove('drag-over');
+      }
+    });
+    this.selectedParticlesContainer.addEventListener('drop', () => {
+      this.selectedParticlesContainer.classList.remove('drag-over');
+    });
+  }
+
+  removeParticle(index) {
+    this.selectedParticles.splice(index, 1);
+    this.renderSelectedParticles();
+    this.updateCombinedWord();
+  }
+
+  // Drag and drop handlers
+  handleDragStart(e, index) {
+    this.draggedIndex = index;
+    this.draggedChip = e.target;
+    e.target.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', index);
+  }
+
+  handleDragEnd(e) {
+    e.target.classList.remove('dragging');
+    this.draggedIndex = null;
+    this.draggedChip = null;
+    // Clean up all drag-over classes
+    document.querySelectorAll('.particle-chip').forEach(chip => {
+      chip.classList.remove('drag-over-left', 'drag-over-right');
+    });
+    this.selectedParticlesContainer.classList.remove('drag-over');
+  }
+
+  handleDragOver(e, index) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+
+    const chip = e.currentTarget;
+    const rect = chip.getBoundingClientRect();
+    const midX = rect.left + rect.width / 2;
+
+    // Clear other chips' indicators
+    document.querySelectorAll('.particle-chip').forEach(c => {
+      if (c !== chip) {
+        c.classList.remove('drag-over-left', 'drag-over-right');
+      }
+    });
+
+    if (index !== this.draggedIndex) {
+      if (e.clientX < midX) {
+        chip.classList.add('drag-over-left');
+        chip.classList.remove('drag-over-right');
+      } else {
+        chip.classList.add('drag-over-right');
+        chip.classList.remove('drag-over-left');
+      }
+    }
+  }
+
+  handleDragLeave(e) {
+    e.currentTarget.classList.remove('drag-over-left', 'drag-over-right');
+  }
+
+  handleDrop(e, targetIndex) {
+    e.preventDefault();
+    const chip = e.currentTarget;
+    chip.classList.remove('drag-over-left', 'drag-over-right');
+
+    if (this.draggedIndex === null || this.draggedIndex === targetIndex) return;
+
+    const rect = chip.getBoundingClientRect();
+    const midX = rect.left + rect.width / 2;
+    const insertBefore = e.clientX < midX;
+
+    // Reorder the array
+    const [moved] = this.selectedParticles.splice(this.draggedIndex, 1);
+
+    let newIndex = targetIndex;
+    if (this.draggedIndex < targetIndex) {
+      newIndex = insertBefore ? targetIndex - 1 : targetIndex;
+    } else {
+      newIndex = insertBefore ? targetIndex : targetIndex + 1;
+    }
+
+    this.selectedParticles.splice(newIndex, 0, moved);
+    this.renderSelectedParticles();
+    this.updateCombinedWord();
+  }
+
+  updateCombinedWord() {
+    const combinedText = this.selectedParticles.map(p => p.particle).join('');
+    const textSpan = this.combinedWordDisplay.querySelector('.combined-word-text');
+    textSpan.textContent = combinedText;
+  }
+
+  getCombinedWord() {
+    return this.selectedParticles.map(p => p.particle).join('');
+  }
+
+  handleSearchInput() {
+    const value = this.particleSearch.value.trim().toLowerCase();
+
+    if (!value) {
+      this.hideAutocomplete();
+      return;
+    }
+
+    // Find matching particles
     const availableParticles = game.getAvailableParticles();
     const matches = availableParticles.filter(p =>
-      p.particle.toLowerCase().startsWith(textBeforeCursor.toLowerCase()) ||
-      textBeforeCursor.toLowerCase().endsWith(p.particle.slice(0, -1))
+      p.particle.toLowerCase().startsWith(value) ||
+      p.particle.toLowerCase().includes(value)
     );
 
-    // Also check for partial matches at the end of input
-    const lastChars = textBeforeCursor.slice(-5).toLowerCase();
-    const partialMatches = availableParticles.filter(p =>
-      p.particle.toLowerCase().startsWith(lastChars) && lastChars.length >= 2
-    );
+    // Sort: prefix matches first, then by length
+    matches.sort((a, b) => {
+      const aStarts = a.particle.toLowerCase().startsWith(value);
+      const bStarts = b.particle.toLowerCase().startsWith(value);
+      if (aStarts && !bStarts) return -1;
+      if (!aStarts && bStarts) return 1;
+      return a.particle.length - b.particle.length;
+    });
 
-    const allMatches = [...new Set([...matches, ...partialMatches])].slice(0, 5);
+    const topMatches = matches.slice(0, 6);
 
-    if (allMatches.length > 0 && value.length > 0) {
-      this.showAutocomplete(allMatches);
+    if (topMatches.length > 0) {
+      this.showAutocomplete(topMatches);
     } else {
       this.hideAutocomplete();
     }
@@ -194,7 +347,7 @@ class GameUI {
       item.dataset.index = index;
 
       item.addEventListener('click', () => {
-        this.insertParticleFromAutocomplete(p);
+        this.addParticleFromAutocomplete(p);
       });
 
       this.autocompleteList.appendChild(item);
@@ -224,83 +377,27 @@ class GameUI {
     items[nextIndex].classList.add('focused');
   }
 
-  insertParticleFromAutocomplete(particle) {
-    // Replace partial text with full particle
-    const cursorPos = this.wordInput.selectionStart;
-    const value = this.wordInput.value;
-
-    // Find where the particle match starts
-    const textBeforeCursor = value.slice(0, cursorPos);
-    let insertPos = cursorPos;
-
-    // Check if we're completing a partial match
-    for (let i = 1; i <= particle.particle.length; i++) {
-      const partial = particle.particle.slice(0, i);
-      if (textBeforeCursor.endsWith(partial)) {
-        insertPos = cursorPos - partial.length;
-      }
-    }
-
-    const before = value.slice(0, insertPos);
-    const after = value.slice(cursorPos);
-    this.wordInput.value = before + particle.particle + after;
-
-    this.selectedParticles.push(particle);
-    this.updateWordPreview();
+  addParticleFromAutocomplete(particle) {
+    this.selectedParticles.push({ ...particle });
+    this.renderSelectedParticles();
+    this.updateCombinedWord();
+    this.particleSearch.value = '';
     this.hideAutocomplete();
-    this.wordInput.focus();
-  }
+    this.particleSearch.focus();
 
-  updateWordPreview() {
-    const word = this.wordInput.value;
-    if (!word) {
-      this.wordPreview.innerHTML = '<span class="preview-placeholder">Your word will appear here</span>';
-      return;
-    }
-
-    // Display the word as plain text (no HTML injection issues)
-    this.wordPreview.textContent = word;
-
-    // Show detected particles below the preview (position-aware)
-    const particles = game.getAvailableParticles();
-    const wordLower = word.toLowerCase();
-    const detected = particles.filter(p => {
-      const particle = p.particle.toLowerCase();
-      if (p.type === 'prefix') {
-        // Prefix must be at the start
-        return wordLower.startsWith(particle);
-      } else if (p.type === 'suffix') {
-        // Suffix must be at the end
-        return wordLower.endsWith(particle);
-      } else {
-        // Root can be anywhere, but avoid false positives from overlapping with prefix/suffix matches
-        return wordLower.includes(particle);
-      }
+    // Visual feedback on the tile
+    const tiles = document.querySelectorAll(`.particle-tile[data-particle="${particle.particle}"]`);
+    tiles.forEach(tile => {
+      tile.classList.add('pop');
+      setTimeout(() => tile.classList.remove('pop'), 300);
     });
-
-    if (detected.length > 0) {
-      const detectedHtml = detected.map(p =>
-        `<span class="mini-particle ${p.type}">${p.particle}</span>`
-      ).join(' ');
-      this.wordPreview.innerHTML = `<span class="preview-word">${this.escapeHtml(word)}</span><div class="detected-particles">${detectedHtml}</div>`;
-    }
-  }
-
-  escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
-
-  escapeRegex(string) {
-    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
   handleSubmit() {
-    const word = this.wordInput.value.trim();
+    const word = this.getCombinedWord();
 
     if (!word) {
-      this.showFeedback('Please enter a word', 'error');
+      this.showFeedback('Please select some particles', 'error');
       return;
     }
 
@@ -330,10 +427,10 @@ class GameUI {
       this.showFeedback('Must use the given particles', 'warning');
     }
 
-    // Clear input for next guess
-    this.wordInput.value = '';
+    // Clear selection for next guess
     this.selectedParticles = [];
-    this.updateWordPreview();
+    this.renderSelectedParticles();
+    this.updateCombinedWord();
     this.hideAutocomplete();
 
     // Check if round is over
@@ -341,7 +438,12 @@ class GameUI {
       setTimeout(() => this.showRoundSummary(), 500);
     }
 
-    this.wordInput.focus();
+    this.particleSearch.focus();
+  }
+
+  shakeInput() {
+    this.selectedParticlesContainer.classList.add('shake');
+    setTimeout(() => this.selectedParticlesContainer.classList.remove('shake'), 300);
   }
 
   addGuessToHistory(guess) {
@@ -396,11 +498,6 @@ class GameUI {
     setTimeout(() => {
       feedback.classList.add('hidden');
     }, 2000);
-  }
-
-  shakeInput() {
-    this.wordInput.classList.add('shake');
-    setTimeout(() => this.wordInput.classList.remove('shake'), 300);
   }
 
   celebrateBestWord() {

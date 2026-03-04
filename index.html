@@ -50,23 +50,26 @@
         </div>
       </div>
 
-      <!-- Word Preview -->
-      <div class="word-preview-container">
-        <div id="word-preview" class="word-preview">
-          <span class="preview-placeholder">Your word will appear here</span>
-        </div>
-      </div>
-
       <!-- Word Building Area -->
       <div class="word-builder">
-        <div class="input-wrapper">
-          <input type="text" id="word-input"
-                 placeholder="Type or click particles..."
+        <!-- Selected Particles (draggable chips) -->
+        <div id="selected-particles" class="selected-particles"></div>
+
+        <!-- Combined Word Display -->
+        <div id="combined-word" class="combined-word">
+          <span class="combined-word-text"></span>
+        </div>
+
+        <!-- Particle Search Input -->
+        <div class="particle-search-wrapper">
+          <input type="text" id="particle-search"
+                 placeholder="Type to search particles..."
                  autocomplete="off"
                  autocapitalize="off"
                  spellcheck="false">
           <div id="autocomplete-list" class="autocomplete-list hidden"></div>
         </div>
+
         <button id="submit-btn" class="btn-primary">Submit</button>
       </div>
 
