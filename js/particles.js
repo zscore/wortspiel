@@ -89,12 +89,74 @@ class ParticleManager {
     }
     // 'hard' uses all particles
 
+    // Use weighted selection for roots, uniform for prefixes/suffixes
+    if (type === 'root') {
+      return this.weightedSelectByCommonality([...filtered], count, type);
+    }
+
     // Shuffle and take first 'count' items
     const shuffled = this.shuffle([...filtered]);
     return shuffled.slice(0, count).map(p => ({
       ...p,
       type
     }));
+  }
+
+  weightedSelectByCommonality(pool, count, type) {
+    const weights = { high: 0.80, medium: 0.15, low: 0.05 };
+    const selected = [];
+
+    for (let i = 0; i < count && pool.length > 0; i++) {
+      // Group remaining particles by commonality
+      const byCommonality = {
+        high: pool.filter(p => p.commonality === 'high'),
+        medium: pool.filter(p => p.commonality === 'medium'),
+        low: pool.filter(p => p.commonality === 'low')
+      };
+
+      // Calculate available weights (only tiers with particles)
+      let totalWeight = 0;
+      const availableWeights = {};
+      for (const [tier, particles] of Object.entries(byCommonality)) {
+        if (particles.length > 0) {
+          availableWeights[tier] = weights[tier];
+          totalWeight += weights[tier];
+        }
+      }
+
+      // Normalize weights and pick a tier
+      const roll = this.seededRandom() * totalWeight;
+      let cumulative = 0;
+      let chosenTier = null;
+
+      for (const [tier, weight] of Object.entries(availableWeights)) {
+        cumulative += weight;
+        if (roll < cumulative) {
+          chosenTier = tier;
+          break;
+        }
+      }
+
+      // Fallback to any available tier
+      if (!chosenTier) {
+        chosenTier = Object.keys(availableWeights)[0];
+      }
+
+      // Pick random particle from chosen tier
+      const tierPool = byCommonality[chosenTier];
+      const idx = Math.floor(this.seededRandom() * tierPool.length);
+      const particle = tierPool[idx];
+
+      selected.push({ ...particle, type });
+
+      // Remove from pool to avoid duplicates
+      const poolIdx = pool.findIndex(p => p.particle === particle.particle);
+      if (poolIdx !== -1) {
+        pool.splice(poolIdx, 1);
+      }
+    }
+
+    return selected;
   }
 
   shuffle(array) {
