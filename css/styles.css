@@ -1188,3 +1188,87 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ===== CHEAT PANEL STYLES ===== */
+.cheat-panel {
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  color: white;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  margin-top: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+.cheat-panel h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+}
+
+.cheat-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn-cheat {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-cheat:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-cheat:active {
+  transform: translateY(0);
+}
+
+.cheat-result {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.cheat-result.hidden {
+  display: none;
+}
+
+.cheat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0;
+}
+
+.cheat-row:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.cheat-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.cheat-word {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fcd34d;
+}
+
+.cheat-word.computing {
+  font-style: italic;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}

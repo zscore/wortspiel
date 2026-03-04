@@ -115,6 +115,53 @@ class GameUI {
       this.hideGameOverModal();
       this.showScreen('mode');
     });
+
+    // Cheat buttons
+    document.getElementById('cheat-min-btn').addEventListener('click', () => {
+      this.showCheatMinWord();
+    });
+
+    document.getElementById('cheat-max-btn').addEventListener('click', () => {
+      this.showCheatMaxWord();
+    });
+  }
+
+  showCheatMinWord() {
+    const resultPanel = document.getElementById('cheat-result');
+    const minWordEl = document.getElementById('cheat-min-word');
+
+    resultPanel.classList.remove('hidden');
+    minWordEl.textContent = 'Computing...';
+    minWordEl.classList.add('computing');
+
+    setTimeout(() => {
+      const minWord = game.findMinValidWord();
+      minWordEl.classList.remove('computing');
+      if (minWord) {
+        minWordEl.textContent = `${minWord} (${minWord.length} letters)`;
+      } else {
+        minWordEl.textContent = 'None found';
+      }
+    }, 50);
+  }
+
+  showCheatMaxWord() {
+    const resultPanel = document.getElementById('cheat-result');
+    const maxWordEl = document.getElementById('cheat-max-word');
+
+    resultPanel.classList.remove('hidden');
+    maxWordEl.textContent = 'Computing...';
+    maxWordEl.classList.add('computing');
+
+    setTimeout(() => {
+      const maxWord = game.findLongestPossibleWord();
+      maxWordEl.classList.remove('computing');
+      if (maxWord) {
+        maxWordEl.textContent = `${maxWord} (${maxWord.length} letters)`;
+      } else {
+        maxWordEl.textContent = 'None found';
+      }
+    }, 50);
   }
 
   startGame() {

@@ -280,6 +280,29 @@ class GameEngine {
     return null;
   }
 
+  // Find the shortest valid word that meets the minimum length requirement
+  findMinValidWord() {
+    if (!this.currentRound || !dictionary.loaded) return null;
+
+    const particles = this.getAvailableParticles();
+    const particleStrings = particles.map(p => p.particle);
+    const minLength = this.currentRound.minWordLength || 4;
+
+    // Get words sorted by length ascending (shortest first)
+    const sortedWords = dictionary.getSortedByLength().slice().reverse();
+
+    for (const word of sortedWords) {
+      if (word.length < minLength) continue; // Skip words below minimum
+      if (word.length < 4) continue; // Skip very short words
+
+      if (this.canBeComposedOfParticlesOptimized(word, particleStrings)) {
+        return word;
+      }
+    }
+
+    return null;
+  }
+
   // Optimized version that works with string array for better performance
   canBeComposedOfParticlesOptimized(word, particleStrings) {
     const n = word.length;
