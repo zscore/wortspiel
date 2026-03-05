@@ -43,6 +43,7 @@ class GameEngine {
       guessHistory: [],
       bestWord: null,
       bestScore: 0,
+      totalScore: 0,
       startTime: Date.now(),
       minWordLength: this.roguelikeMode ? roguelikeState.getMinWordLength() : 0
     };
@@ -128,6 +129,9 @@ class GameEngine {
     // Calculate score if valid
     if (isValidWord && particleCheck.valid) {
       guess.score = scoringSystem.calculateScore(normalizedWord, particleCheck.particlesUsed);
+
+      // Add to total score (classic mode uses sum of all valid words)
+      this.currentRound.totalScore += guess.score;
 
       if (guess.score > this.currentRound.bestScore) {
         this.currentRound.bestWord = normalizedWord;
@@ -234,6 +238,7 @@ class GameEngine {
     const summary = {
       bestWord: this.currentRound.bestWord,
       bestScore: this.currentRound.bestScore,
+      totalScore: this.currentRound.totalScore,
       totalGuesses: this.currentRound.guesses.length,
       maxGuesses: this.maxGuesses,
       guessHistory: this.currentRound.guessHistory,

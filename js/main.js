@@ -973,7 +973,8 @@ class GameUI {
     const summary = game.getRoundSummary();
 
     document.getElementById('final-word').textContent = summary.bestWord || 'No valid words';
-    document.getElementById('final-score').textContent = summary.bestScore;
+    document.getElementById('best-word-score').textContent = summary.bestScore;
+    document.getElementById('final-score').textContent = summary.totalScore;
 
     // Build particles used display
     const particlesUsed = document.getElementById('particles-used');
@@ -1335,11 +1336,12 @@ class GameUI {
     const cheatStatus = game.cheatEnabled ? 'On' : 'Off';
     const wordLength = summary.bestWord ? summary.bestWord.length : 0;
     const seedType = this.classicIsCustomSeed ? 'custom' : 'random';
+    const validWords = summary.guessHistory.filter(g => g.isValidWord && g.usesParticles).length;
 
     const text = `Wortspiel - Classic Mode
 Seed: ${this.classicSeed} (${seedType})
-Best Word: ${summary.bestWord || 'None'} (${wordLength} letters)
-Score: ${summary.bestScore} pts
+Best Word: ${summary.bestWord || 'None'} (${wordLength} letters, ${summary.bestScore} pts)
+Total Score: ${summary.totalScore} pts (${validWords} valid words)
 Cheat Panel: ${cheatStatus}`;
 
     this.copyToClipboard(text, 'share-classic-feedback');
