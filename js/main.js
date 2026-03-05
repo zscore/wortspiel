@@ -20,6 +20,8 @@ class GameUI {
     // Classic mode seed tracking
     this.classicSeed = null;
     this.classicIsCustomSeed = false;
+    // Classic mode helper ending
+    this.classicHelperEnding = null;
   }
 
   async init() {
@@ -128,6 +130,9 @@ class GameUI {
       }
       seedInput.value = '';
 
+      // Pick a random helper ending for classic mode
+      this.classicHelperEnding = HELPER_ENDINGS[Math.floor(Math.random() * HELPER_ENDINGS.length)].ending;
+
       this.startGame();
     });
 
@@ -179,6 +184,11 @@ class GameUI {
       this.handleClassicExit();
     });
 
+    // Share button in classic panel
+    document.getElementById('classic-share-btn').addEventListener('click', () => {
+      this.shareClassicResults();
+    });
+
     // Share buttons
     document.getElementById('share-classic-btn').addEventListener('click', () => {
       this.shareClassicResults();
@@ -202,6 +212,7 @@ class GameUI {
       particleManager.clearSeed();
       this.classicSeed = null;
       this.classicIsCustomSeed = false;
+      this.classicHelperEnding = null;
       this.showScreen('mode');
     }
   }
@@ -395,7 +406,15 @@ class GameUI {
     const section = document.getElementById('helper-endings-section');
     const container = document.getElementById('helper-endings-tiles');
 
-    if (!game.roguelikeMode || roguelikeState.helperEndings.length === 0) {
+    // Determine which endings to show based on mode
+    let endings = [];
+    if (game.roguelikeMode) {
+      endings = roguelikeState.helperEndings;
+    } else if (this.classicHelperEnding) {
+      endings = [this.classicHelperEnding];
+    }
+
+    if (endings.length === 0) {
       section.classList.add('hidden');
       return;
     }
@@ -403,7 +422,7 @@ class GameUI {
     section.classList.remove('hidden');
     container.innerHTML = '';
 
-    for (const ending of roguelikeState.helperEndings) {
+    for (const ending of endings) {
       const tile = document.createElement('span');
       tile.className = 'helper-ending-tile';
       tile.textContent = ending;
