@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wortspiel - German Word Game</title>
+  <title>Wortzusammensetzungsmaschine - German Word Game</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div class="game-container">
     <!-- Header -->
     <header class="game-header">
-      <h1>Wortspiel</h1>
+      <h1>Wortzusammensetzungsmaschine</h1>
       <p class="tagline">Build the longest German word!</p>
     </header>
 
@@ -103,6 +103,15 @@
           <span id="roguelike-seed">-</span>
         </div>
         <button id="capitulate-btn" class="capitulate-btn hidden">Give Up</button>
+      </div>
+
+      <!-- Classic Mode Status Panel -->
+      <div id="classic-panel" class="classic-panel hidden">
+        <div class="classic-stat seed">
+          <span class="label">Seed</span>
+          <span id="classic-seed">-</span>
+        </div>
+        <button id="classic-exit-btn" class="exit-btn">Exit</button>
       </div>
 
       <!-- Score Display -->

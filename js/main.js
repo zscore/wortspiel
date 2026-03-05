@@ -17,6 +17,9 @@ class GameUI {
     this.selectedStarterPrefix = null;
     this.selectedStarterRoot = null;
     this.selectedStarterSuffix = null;
+    // Classic mode seed tracking
+    this.classicSeed = null;
+    this.classicIsCustomSeed = false;
   }
 
   async init() {
@@ -110,6 +113,21 @@ class GameUI {
       const cheatEnabled = document.getElementById('cheat-toggle').checked;
       game.setCheatEnabled(cheatEnabled);
       game.setRoguelikeMode(false);
+
+      // Handle seed for classic mode
+      const seedInput = document.getElementById('seed-input');
+      const seedValue = seedInput.value.trim();
+      if (seedValue) {
+        this.classicSeed = parseInt(seedValue, 10);
+        this.classicIsCustomSeed = true;
+        particleManager.setSeed(this.classicSeed);
+      } else {
+        this.classicSeed = Math.floor(Math.random() * 2147483647);
+        this.classicIsCustomSeed = false;
+        particleManager.setSeed(this.classicSeed);
+      }
+      seedInput.value = '';
+
       this.startGame();
     });
 
@@ -151,9 +169,14 @@ class GameUI {
       this.showCheatMaxWord();
     });
 
-    // Capitulate button
+    // Capitulate button (roguelike mode)
     document.getElementById('capitulate-btn').addEventListener('click', () => {
       this.handleCapitulate();
+    });
+
+    // Exit button (classic mode)
+    document.getElementById('classic-exit-btn').addEventListener('click', () => {
+      this.handleClassicExit();
     });
 
     // Share buttons
@@ -171,6 +194,15 @@ class GameUI {
       const summary = game.getRoundSummary();
       roguelikeState.endRun('capitulated');
       this.showGameOver(summary);
+    }
+  }
+
+  handleClassicExit() {
+    if (confirm('Are you sure you want to exit? Your current progress will be lost.')) {
+      particleManager.clearSeed();
+      this.classicSeed = null;
+      this.classicIsCustomSeed = false;
+      this.showScreen('mode');
     }
   }
 
@@ -313,13 +345,15 @@ class GameUI {
   }
 
   updateRoguelikeUI() {
-    const panel = document.getElementById('roguelike-panel');
+    const roguelikePanel = document.getElementById('roguelike-panel');
+    const classicPanel = document.getElementById('classic-panel');
     const newRoundBtn = document.getElementById('new-round-btn');
     const usedWordsSection = document.getElementById('used-words-section');
     const capitulateBtnEl = document.getElementById('capitulate-btn');
 
     if (game.roguelikeMode) {
-      panel.classList.remove('hidden');
+      roguelikePanel.classList.remove('hidden');
+      classicPanel.classList.add('hidden');
       newRoundBtn.style.display = 'none';
       usedWordsSection.classList.remove('hidden');
       capitulateBtnEl.classList.remove('hidden');
@@ -331,10 +365,14 @@ class GameUI {
 
       this.renderUsedWords();
     } else {
-      panel.classList.add('hidden');
+      roguelikePanel.classList.add('hidden');
+      classicPanel.classList.remove('hidden');
       newRoundBtn.style.display = '';
       usedWordsSection.classList.add('hidden');
       capitulateBtnEl.classList.add('hidden');
+
+      // Update classic mode seed display
+      document.getElementById('classic-seed').textContent = this.classicSeed || '-';
     }
   }
 
@@ -1277,8 +1315,10 @@ class GameUI {
     const summary = game.getRoundSummary();
     const cheatStatus = game.cheatEnabled ? 'On' : 'Off';
     const wordLength = summary.bestWord ? summary.bestWord.length : 0;
+    const seedType = this.classicIsCustomSeed ? 'custom' : 'random';
 
     const text = `Wortspiel - Classic Mode
+Seed: ${this.classicSeed} (${seedType})
 Best Word: ${summary.bestWord || 'None'} (${wordLength} letters)
 Score: ${summary.bestScore} pts
 Cheat Panel: ${cheatStatus}`;

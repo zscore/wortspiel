@@ -1077,6 +1077,60 @@ body {
   display: none;
 }
 
+/* Classic Mode Status Panel */
+.classic-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+}
+
+.classic-panel.hidden {
+  display: none;
+}
+
+.classic-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.classic-stat .label {
+  opacity: 0.8;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.classic-stat span:not(.label) {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Exit Button (Classic Mode) */
+.exit-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  align-self: center;
+}
+
+.exit-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
 /* Helper Endings Section */
 .particle-section.helper-endings {
   border-top: 1px dashed #e2e8f0;
