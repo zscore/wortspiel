@@ -6,6 +6,11 @@ class GameEngine {
     this.maxGuesses = 5;
     this.difficulty = 'medium';
     this.roguelikeMode = false;
+    this.cheatEnabled = true;
+  }
+
+  setCheatEnabled(enabled) {
+    this.cheatEnabled = enabled;
   }
 
   async initialize() {
@@ -97,11 +102,9 @@ class GameEngine {
     // Check particle usage
     const particleCheck = this.validateParticleUsage(normalizedWord);
 
-    // In roguelike mode, reject invalid words immediately without counting
+    // In roguelike mode, reject words that don't use particles (without counting)
+    // but invalid dictionary words DO count against guesses
     if (this.roguelikeMode) {
-      if (!isValidWord) {
-        return { success: false, error: 'Not a valid German word', rejected: true };
-      }
       if (!particleCheck.valid) {
         return { success: false, error: 'Must use the given particles', rejected: true };
       }

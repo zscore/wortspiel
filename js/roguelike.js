@@ -22,6 +22,7 @@ class RoguelikeState {
     this.runEnded = false;
     this.endReason = null;
     this.runSeed = null;
+    this.isCustomSeed = false;
 
     // Starting particles (selected by player at run start)
     this.startingParticles = null;
@@ -105,6 +106,9 @@ class RoguelikeState {
 
   startRun(seed = null) {
     this.reset();
+
+    // Track whether seed was user-provided or auto-generated
+    this.isCustomSeed = seed !== null;
 
     // Generate or use provided seed
     this.runSeed = seed !== null ? seed : Math.floor(Math.random() * 2147483647);

@@ -107,11 +107,15 @@ class GameUI {
 
     // Mode selection buttons
     document.getElementById('classic-mode-btn').addEventListener('click', () => {
+      const cheatEnabled = document.getElementById('cheat-toggle').checked;
+      game.setCheatEnabled(cheatEnabled);
       game.setRoguelikeMode(false);
       this.startGame();
     });
 
     document.getElementById('roguelike-mode-btn').addEventListener('click', () => {
+      const cheatEnabled = document.getElementById('cheat-toggle').checked;
+      game.setCheatEnabled(cheatEnabled);
       const seedInput = document.getElementById('seed-input');
       const seedValue = seedInput.value.trim();
       const seed = seedValue ? parseInt(seedValue, 10) : null;
@@ -150,6 +154,15 @@ class GameUI {
     // Capitulate button
     document.getElementById('capitulate-btn').addEventListener('click', () => {
       this.handleCapitulate();
+    });
+
+    // Share buttons
+    document.getElementById('share-classic-btn').addEventListener('click', () => {
+      this.shareClassicResults();
+    });
+
+    document.getElementById('share-roguelike-btn').addEventListener('click', () => {
+      this.shareRoguelikeResults();
     });
   }
 
@@ -271,7 +284,17 @@ class GameUI {
   startGame() {
     this.showScreen('game');
     this.updateRoguelikeUI();
+    this.updateCheatPanelVisibility();
     this.startNewRound();
+  }
+
+  updateCheatPanelVisibility() {
+    const cheatPanel = document.getElementById('cheat-panel');
+    if (game.cheatEnabled) {
+      cheatPanel.classList.remove('hidden');
+    } else {
+      cheatPanel.classList.add('hidden');
+    }
   }
 
   startNewRound() {
@@ -1248,6 +1271,64 @@ class GameUI {
     if (status) {
       status.textContent = message;
     }
+  }
+
+  shareClassicResults() {
+    const summary = game.getRoundSummary();
+    const cheatStatus = game.cheatEnabled ? 'On' : 'Off';
+    const wordLength = summary.bestWord ? summary.bestWord.length : 0;
+
+    const text = `Wortspiel - Classic Mode
+Best Word: ${summary.bestWord || 'None'} (${wordLength} letters)
+Score: ${summary.bestScore} pts
+Cheat Panel: ${cheatStatus}`;
+
+    this.copyToClipboard(text, 'share-classic-feedback');
+  }
+
+  shareRoguelikeResults() {
+    const seedType = roguelikeState.isCustomSeed ? 'custom' : 'random';
+    const cheatStatus = game.cheatEnabled ? 'On' : 'Off';
+
+    let endInfo = '';
+    if (roguelikeState.endReason === 'capitulated') {
+      endInfo = '\nEnded: Gave up';
+    } else if (roguelikeState.endReason === 'failed_length') {
+      const minLength = roguelikeState.getMinWordLength();
+      endInfo = `\nEnded: Failed at ${minLength}-letter requirement`;
+    }
+
+    const text = `Wortspiel - Roguelike Mode
+Seed: ${roguelikeState.runSeed} (${seedType})
+Rounds Survived: ${roguelikeState.currentRound}
+Total Score: ${roguelikeState.totalScore} pts
+Cheat Panel: ${cheatStatus}${endInfo}`;
+
+    this.copyToClipboard(text, 'share-roguelike-feedback');
+  }
+
+  async copyToClipboard(text, feedbackElementId) {
+    try {
+      await navigator.clipboard.writeText(text);
+      this.showCopyFeedback(feedbackElementId);
+    } catch (err) {
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      this.showCopyFeedback(feedbackElementId);
+    }
+  }
+
+  showCopyFeedback(feedbackElementId) {
+    const feedback = document.getElementById(feedbackElementId);
+    feedback.classList.remove('hidden');
+    setTimeout(() => feedback.classList.add('hidden'), 2000);
   }
 }
 

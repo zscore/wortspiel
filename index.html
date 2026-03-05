@@ -30,6 +30,13 @@
           <label for="seed-input">Seed (optional):</label>
           <input type="number" id="seed-input" placeholder="Leave blank for random" min="1" max="2147483647">
         </div>
+        <div class="cheat-toggle-section">
+          <label class="toggle-label">
+            <input type="checkbox" id="cheat-toggle" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Enable Cheat Panel</span>
+          </label>
+        </div>
       </div>
     </div>
 
@@ -180,7 +187,7 @@
       </div>
 
       <!-- Cheat Panel (Testing) -->
-      <div id="cheat-panel" class="cheat-panel">
+      <div id="cheat-panel" class="cheat-panel hidden">
         <h3>Cheat Panel</h3>
         <div class="cheat-buttons">
           <button id="cheat-min-btn" class="btn-cheat">Show Min Valid Word</button>
@@ -223,6 +230,10 @@
           <p id="best-possible-computing" class="computing-text">Computing...</p>
         </div>
         <button id="play-again-btn" class="btn-primary">Play Again</button>
+        <div class="share-section">
+          <button id="share-classic-btn" class="btn-secondary">Copy Results</button>
+          <span id="share-classic-feedback" class="share-feedback hidden">Copied!</span>
+        </div>
       </div>
     </div>
 
@@ -263,6 +274,10 @@
           <div id="collected-list"></div>
         </div>
         <button id="new-run-btn" class="btn-primary">Start New Run</button>
+        <div class="share-section">
+          <button id="share-roguelike-btn" class="btn-secondary">Copy Results</button>
+          <span id="share-roguelike-feedback" class="share-feedback hidden">Copied!</span>
+        </div>
       </div>
     </div>
   </div>
